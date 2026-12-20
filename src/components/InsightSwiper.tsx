@@ -18,6 +18,7 @@ import VideoImageLink from './VideoImageLink.tsx'
                         poster="images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg"
                         imageId="39"
                         title="MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM"
+                        embedUrl="https://drive.google.com/file/d/1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ/preview?autoplay=1"
                     />
                     <InsightItem
                         poster="images/293ec0cb-9ac8-438a-9d35-415dfcc63e84.jpg"
@@ -44,11 +45,13 @@ import VideoImageLink from './VideoImageLink.tsx'
         function InsightItem({
             poster,
             imageId,
-            title
+            title,
+            embedUrl,
         }: {
             poster: string;
             imageId: string;
             title: string;
+            embedUrl?: string;
         }) {
             return (
                 <div
@@ -61,15 +64,37 @@ import VideoImageLink from './VideoImageLink.tsx'
                         className="insight_visual_wrap"
                         style={{ position: "relative" }}
                     >
-                        <video
-                            playsInline
-                            loop
-                            muted
-                            preload="metadata"
-                            poster={poster}
-                            className="u-video"
-                        >
-                        </video>
+                        {embedUrl ? (
+                            <div style={{ width: "100%", height: "100%", position: "relative" }}>
+                                <iframe
+                                    src={embedUrl}
+                                    width="100%"
+                                    height="100%"
+                                    allow="autoplay; fullscreen"
+                                    allowFullScreen
+                                    className="border-0"
+                                    style={{
+                                        position: "absolute",
+                                        top: 0,
+                                        left: 0,
+                                        width: "100%",
+                                        height: "100%",
+                                        border: "none",
+                                    }}
+                                    title={title}
+                                />
+                            </div>
+                        ) : (
+                            <video
+                                playsInline
+                                loop
+                                muted
+                                preload="metadata"
+                                poster={poster}
+                                className="u-video"
+                            >
+                            </video>
+                        )}
 
                         <VideoImageLink imageId={imageId} />
                     </div>

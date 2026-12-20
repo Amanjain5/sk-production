@@ -44,17 +44,17 @@ function ProblemSection() {
 
                         <div className="problem_phone_list_wrap">
                             <ProblemPhoneItem
-                                videoSrc="/assets/video-optimized/IMG_8717.mp4"
-                                poster="images/17c85ccb-3729-493d-b184-0f70a15a8d1f.jpg"
+                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM%20(1).mp4"
+                                poster=""
                                 videoClassName="u-video problem_phone_video-1"
                                 imageId="29"
                             />
 
                             <ProblemPhoneItem
-                                videoSrc="/assets/video-optimized/IMG_8718.mp4"
-                                poster="images/f488e8b6-f283-4096-885a-1b74dc9eee6f.jpg"
-                                videoClassName="u-video problem_phone_video-2"
-                                imageId="30"
+                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4"
+                                poster=""
+                                videoClassName="u-video problem_phone_video-1"
+                                imageId="29"
                             />
 
                             <div className="problem_phone_item has-dynamic-island">
@@ -63,23 +63,37 @@ function ProblemSection() {
                                     style={{ position: "relative" }}
                                 >
                                     <video
-                                        src="/assets/video-optimized/IMG_8721.mp4"
+                                        src="/assets/video-optimized/IMG_8717.mp4"
                                         playsInline
                                         autoPlay
                                         loop
                                         muted
                                         preload="metadata"
-                                        poster="images/d0066876-a832-4769-a9af-e88d8039cbe7.jpg"
+                                        poster="images/17c85ccb-3729-493d-b184-0f70a15a8d1f.jpg"
                                         className="u-video u-object-position-98 problem_phone_video-3"
                                     >
                                     </video>
 
-                                    <VideoImageLink imageId="31" />
+                                    <VideoImageLink imageId="30" />
 
                                     <div className="problem_phone_video-3">
                                     </div>
                                 </div>
                             </div>
+
+                            <ProblemPhoneItem
+                                videoSrc="/assets/video-optimized/IMG_8721.mp4"
+                                poster="images/d0066876-a832-4769-a9af-e88d8039cbe7.jpg"
+                                videoClassName="u-video problem_phone_video-2"
+                                imageId="31"
+                            />
+
+                            <ProblemPhoneItem
+                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM.mp4"
+                                poster=""
+                                videoClassName="u-video problem_phone_video-2"
+                                imageId="31"
+                            />
                         </div>
 
                         <div className="problem_center_gradient">
@@ -118,7 +132,7 @@ function ProblemPhoneItem({
     imageId
 }: {
     videoSrc: string;
-    poster: string;
+    poster?: string;
     videoClassName: string;
     imageId: string;
 }) {

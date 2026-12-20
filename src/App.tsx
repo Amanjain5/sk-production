@@ -14,6 +14,7 @@ import ContactPage from "./components/ContactPage.tsx";
 import SiteFooter from "./components/SiteFooter.tsx";
 
 import Preloader from "./components/Preloader.tsx";
+import FloatingWhatsApp from "./components/FloatingWhatsApp.tsx";
 import { initAnimations, playHeroIntro } from "./animations.ts";
 import "./animations.css";
 import { useEffect, useCallback } from "react";
@@ -33,7 +34,9 @@ function AppContent() {
     location.pathname.startsWith("/gallery");
   const isContact = location.pathname.startsWith("/contact");
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
     const cleanup = initAnimations();
     if (!firstRoute.current) playHeroIntro();
     firstRoute.current = false;
@@ -46,6 +49,7 @@ function AppContent() {
       <body className={"u-theme-dark"} style={{ paddingTop: "0px" }}>
         <CookiebotDialog />
         <Preloader onReveal={handleReveal} />
+        <FloatingWhatsApp />
 
         <div className={"page_wrap"}>
           <div className={"u-position-fixed"}>

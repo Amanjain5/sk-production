@@ -88,9 +88,6 @@ import Footer from './Footer.tsx'
                 "1": {
                     links: [
                         {
-                            label: "Imprint"
-                        },
-                        {
                             label: "Privacy Policy"
                         }
                     ]

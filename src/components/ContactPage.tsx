@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import '../stylesheets/contact.css'
 
 const CDN = 'https://cdn.prod.website-files.com/6a017aab5e6bd1ba8a0e742e'
@@ -48,6 +49,22 @@ function Field({ label, hidden, children }: { label: string; hidden?: boolean; c
 
 export default function ContactPage() {
   const [done, setDone] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash === '#contact-form' || location.hash === '#wf-form-Contact-Form') {
+      const id = window.setTimeout(() => {
+        const el = document.getElementById('contact-form') || document.getElementById('wf-form-Contact-Form')
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          const firstInput = el.querySelector<HTMLElement>('input, textarea')
+          firstInput?.focus({ preventScroll: true })
+        }
+      }, 80)
+      return () => window.clearTimeout(id)
+    }
+  }, [location.hash, location.key])
+
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setDone(true)
@@ -100,7 +117,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="contact_col-2">
-                <div className="contact_form_block w-form">
+                <div id="contact-form" className="contact_form_block w-form">
                   <form
                     id="wf-form-Contact-Form"
                     name="wf-form-Contact-Form"

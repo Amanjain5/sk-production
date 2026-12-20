@@ -112,7 +112,7 @@ function getServiceItemData(id: string | number): ServiceItemData {
         "Brand films, ad commercials and launch campaigns. For brands with a product drop, festive campaign or big moment to capture.",
       imageId: "32",
       videoImageId: "33",
-      poster: "images/0debb50a-5a6b-4a03-b3c8-611b66f70b43.jpg",
+      poster: "/images/Cinematic%20RED%20Camera%20on%20Set.png",
     },
 
     "1": {
@@ -121,7 +121,7 @@ function getServiceItemData(id: string | number): ServiceItemData {
         "Recurring shoot days and a steady stream of reels and creatives every month. For brands that need consistent output without starting from zero each time.",
       imageId: "34",
       videoImageId: "35",
-      poster: "images/f2ce8d57-b7b4-4be6-a855-c92c0f95d3d4.jpg",
+      poster: "/images/Behind-the-Scenes%20Interview%20Setup.png",
     },
 
     "2": {
@@ -130,7 +130,7 @@ function getServiceItemData(id: string | number): ServiceItemData {
         "Your complete content department: monthly shoots, weekly deliveries, influencer content and a direct line to our directors. For brands that treat content as infrastructure, not a one-time project.",
       imageId: "36",
       videoImageId: "37",
-      poster: "images/c6716db7-ceb7-496c-91bc-53add15d53f6.jpg",
+      poster: "/images/Filming%20Among%20Golden%20Desert%20Dunes.png",
     },
   };
 

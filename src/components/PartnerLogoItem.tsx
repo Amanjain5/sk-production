@@ -8,9 +8,13 @@ import Img from './Img.tsx'
 // Component
 
         function PartnerLogoItem({
-            imgId
+            imgId,
+            src,
+            alt,
         }: {
-            imgId: string;
+            imgId?: string;
+            src?: string;
+            alt?: string;
         }) {
             return (
                 <div
@@ -18,7 +22,16 @@ import Img from './Img.tsx'
                     className={"partner_logo_item w-dyn-item"}
                 >
                     <div className={"partner_logo_img"}>
-                        <Img id={imgId} />
+                        {src ? (
+                            <img
+                                loading="lazy"
+                                alt={alt || "Partner Logo"}
+                                className="u-object-fit-contain"
+                                src={src}
+                            />
+                        ) : (
+                            <Img id={imgId} />
+                        )}
                     </div>
                 </div>
             );

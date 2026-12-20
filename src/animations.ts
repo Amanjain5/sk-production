@@ -42,7 +42,8 @@ function initSmoothScroll(): Cleanup {
     if (running) raf = requestAnimationFrame(tick)
   }
   const onWheel = (e: WheelEvent) => {
-    if (e.ctrlKey || document.documentElement.classList.contains('is-loading')) return
+    if (e.defaultPrevented || e.ctrlKey || document.documentElement.classList.contains('is-loading')) return
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return
     if ((e.target as HTMLElement).closest?.('[data-lenis-prevent]')) return
     e.preventDefault()
     if (!running) current = target = window.scrollY
@@ -220,7 +221,10 @@ function initFact(): Cleanup {
   const list = wrap?.querySelector<HTMLElement>('.fact_center_number_list')
   if (!wrap || !list) return () => {}
   const items = Array.from(list.querySelectorAll<HTMLElement>('.fact_center_number_text_wrap'))
-  const final = items.find((i) => i.textContent?.trim() === '1,7s') ?? items[items.length - 1]
+  const final = items.find((i) => {
+    const t = i.textContent?.trim().replace(/\s+/g, '')
+    return t === '1.7s' || t === '1,7s'
+  }) ?? items[items.length - 1]
   const rulers = wrap.querySelectorAll<HTMLElement>('.fact_center_ruler')
   let done = false
   const offset = () => {
@@ -369,7 +373,7 @@ function initVideos(): Cleanup {
 }
 
 /* ---------- Hero background video that travels into the partner box ---------- */
-const HERO_VIDEO_SRC = 'https://cdn.jsdelivr.net/gh/INSYNC-Development/asset@main/snacked-studios/videos/vimeo-1206773516.mp4'
+const HERO_VIDEO_SRC = '/assets/REEBOK%20SHOWREEL_1%20(1).mp4'
 
 function initHeroVideo(): Cleanup {
   const hero = document.querySelector<HTMLElement>('.hero_visual_target')
@@ -447,7 +451,13 @@ function initHeroVideo(): Cleanup {
 /* ---------- Clients slider: 8s autoplay with progress line ---------- */
 const VID = 'https://cdn.jsdelivr.net/gh/INSYNC-Development/asset@main/snacked-studios/videos/'
 const CLIENT_VIDEOS = ['1206780227', '1206780311', '1206780178', '1206780272', '1206780191', '1206780253'].map((id) => `${VID}vimeo-${id}.mp4`)
-const PROBLEM_VIDEOS = ['/assets/video-optimized/IMG_8717.mp4', '/assets/video-optimized/IMG_8718.mp4', '/assets/video-optimized/IMG_8721.mp4']
+const PROBLEM_VIDEOS = [
+  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM%20(1).mp4',
+  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4',
+  '/assets/video-optimized/IMG_8717.mp4',
+  '/assets/video-optimized/IMG_8721.mp4',
+  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM.mp4',
+]
 
 function setVideoSrc(v: HTMLVideoElement, src: string) {
   if (v.dataset.srcSet) return
@@ -566,6 +576,10 @@ function initInsightCarousel(): Cleanup {
       const v = s.querySelector('video')
       if (i === index) v?.play().catch(() => {})
       else v?.pause()
+      const iframe = s.querySelector('iframe')
+      if (iframe?.contentWindow) {
+        iframe.contentWindow.postMessage(JSON.stringify({ method: i === index ? 'play' : 'pause' }), '*')
+      }
     })
   }
   const go = (d: number) => { index = (index + d + slides.length) % slides.length; apply(true) }
@@ -588,7 +602,11 @@ function initInsightCarousel(): Cleanup {
 /* ---------- Problem phone + service background videos ---------- */
 function initSectionVideos(): Cleanup {
   document.querySelectorAll<HTMLVideoElement>('.problem_wrap video').forEach((v, i) => {
-    if (PROBLEM_VIDEOS[i]) { setVideoSrc(v, PROBLEM_VIDEOS[i]); v.loop = true }
+    if (PROBLEM_VIDEOS[i]) {
+      setVideoSrc(v, PROBLEM_VIDEOS[i])
+      v.loop = true
+      v.play().catch(() => {})
+    }
   })
   return () => {}
 }
@@ -646,8 +664,8 @@ function initTestimonialSlider(): Cleanup {
       const rel = (i - index + n) % n
       let x = -50, s = 0.5, o = 0, b = 0.4
       if (rel === 0) { s = 1; o = 1; b = 1 }
-      else if (rel === n - 1) { x = mobile() ? -160 : -190; s = mobile() ? 0.6 : 0.8; o = 1 }
-      else if (rel === 1) { x = mobile() ? 60 : 90; s = mobile() ? 0.6 : 0.8; o = 1 }
+      else if (rel === n - 1) { x = mobile() ? -175 : -205; s = mobile() ? 0.6 : 0.8; o = 1 }
+      else if (rel === 1) { x = mobile() ? 75 : 105; s = mobile() ? 0.6 : 0.8; o = 1 }
       a.style.transform = `translateX(${x}%) scale(${s})`
       a.style.opacity = String(o)
       a.style.filter = `brightness(${b})`
@@ -818,6 +836,87 @@ export function playHeroIntro() {
   })
 }
 
+/* ---------- Gallery vertical-scroll pinned horizontal track ---------- */
+function initGalleryPinScroll(): Cleanup {
+  const wrap = document.querySelector<HTMLElement>('.galllery_wrap')
+  const contain = wrap?.querySelector<HTMLElement>('.galllery_contain')
+  const layout = contain?.querySelector<HTMLElement>('.galllery_layout')
+  if (!wrap || !contain || !layout) return () => {}
+
+  let maxX = 0
+
+  const resetStyles = () => {
+    wrap.style.height = ''
+    contain.style.position = ''
+    contain.style.top = ''
+    contain.style.bottom = ''
+    contain.style.left = ''
+    contain.style.right = ''
+    layout.style.transform = ''
+  }
+
+  const measure = () => {
+    if (window.innerWidth <= 991) {
+      maxX = 0
+      resetStyles()
+      return
+    }
+    const cs = getComputedStyle(contain)
+    const padX = parseFloat(cs.paddingLeft || '0') + parseFloat(cs.paddingRight || '0')
+    const innerW = Math.max(1, window.innerWidth - padX)
+    maxX = Math.max(0, layout.scrollWidth - innerW)
+    wrap.style.height = `${window.innerHeight + maxX}px`
+    update()
+  }
+
+  const update = () => {
+    if (window.innerWidth <= 991 || maxX <= 0) {
+      contain.style.position = ''
+      contain.style.top = ''
+      contain.style.bottom = ''
+      layout.style.transform = ''
+      return
+    }
+    const rect = wrap.getBoundingClientRect()
+    if (rect.top > 0) {
+      contain.style.position = 'absolute'
+      contain.style.top = '0px'
+      contain.style.bottom = 'auto'
+      layout.style.transform = 'translate3d(0px, 0, 0)'
+    } else if (rect.top >= -maxX) {
+      contain.style.position = 'fixed'
+      contain.style.top = '0px'
+      contain.style.bottom = 'auto'
+      layout.style.transform = `translate3d(${rect.top}px, 0, 0)`
+    } else {
+      contain.style.position = 'absolute'
+      contain.style.top = 'auto'
+      contain.style.bottom = '0px'
+      layout.style.transform = `translate3d(${-maxX}px, 0, 0)`
+    }
+  }
+
+  const onScroll = () => {
+    update()
+  }
+
+  measure()
+  const ro = new ResizeObserver(measure)
+  ro.observe(layout)
+  const imgs = Array.from(layout.querySelectorAll('img'))
+  imgs.forEach((img) => img.addEventListener('load', measure))
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', measure)
+
+  return () => {
+    ro.disconnect()
+    imgs.forEach((img) => img.removeEventListener('load', measure))
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', measure)
+    resetStyles()
+  }
+}
+
 export function initAnimations(): Cleanup {
   const cleanups = [
     initSmoothScroll(),
@@ -837,6 +936,7 @@ export function initAnimations(): Cleanup {
     initOdometer(),
     initModal(),
     initMasonry(),
+    initGalleryPinScroll(),
     ...(reduced() ? [] : [initTagReveal(), initTextScroll(), initFact()]),
   ]
   return () => cleanups.forEach((c) => c())

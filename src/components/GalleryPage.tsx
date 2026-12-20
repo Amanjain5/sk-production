@@ -15,21 +15,22 @@ function srcSet(base: string, ext: string, widths: number[], full: number) {
 type Project = {
   slug: string
   variant?: string
-  base: string
-  ext: string
-  widths: number[]
-  full: number
-  video: string
+  base?: string
+  ext?: string
+  widths?: number[]
+  full?: number
+  localSrc?: string
+  video?: string
   name: string
 }
 
 const PROJECTS: Project[] = [
-  { slug: 'dt-swiss-fr', base: `${CMS}/6a0db5951679dbc6df2babd1_Screenshot%202026-05-20%20at%2020.10.38`, ext: 'png', widths: SHOT_WIDTHS, full: 3360, video: 'dt-swiss-fr.mp4', name: 'DT Swiss Silver Lining Launch Campaign' },
-  { slug: 'whynot', variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', base: `${CMS}/6a0db6279918f9a3f565ab11_Screenshot%202026-05-20%20at%2020.11.17`, ext: 'png', widths: SHOT_WIDTHS, full: 3360, video: 'whynot.mp4', name: 'WHY NOT feat. Korbinian Engstler - FULL MTB MOVIE' },
-  { slug: 'whynot-teaser-spitting', variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', base: `${CMS}/6a0db67b4e83aedd2450da80_Screenshot%202026-05-20%20at%2020.11.06`, ext: 'png', widths: SHOT_WIDTHS, full: 3360, video: 'whynot-teaser-4x5.mp4', name: 'WHYNOT Teaser' },
-  { slug: 'sl-vanlife-campaign-full', base: `${CMS}/6a0db6ae6ab784a41741da57_Screenshot%202026-05-20%20at%2020.10.12`, ext: 'png', widths: SHOT_WIDTHS, full: 3360, video: 'sl-vanlife-campaign.mp4', name: 'SUNLIGHT Vanlife Launch Campaign' },
-  { slug: 'raymon-tarok-mainclip', variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d', base: `${CMS}/6a0db6f6498288599f9059f8_Screenshot%202026-05-20%20at%2020.10.55`, ext: 'png', widths: SHOT_WIDTHS, full: 3360, video: 'raymon-tarok-16x9.mp4', name: 'RAYMON TAROK Launch Campaign' },
-  { slug: 'eriot-madeira-mainclip-social', base: `${CMS}/6a0eb2e1053efebac078d0a2_eriot_thumb`, ext: 'jpg', widths: [500, 800, 1080], full: 1350, video: 'eriot-madeira.mp4', name: 'GHOST E-RIOT Madeira Production' },
+  { slug: 'dt-swiss-fr', localSrc: '/newgalleryimages/optimized/02496-00461.jpg', name: 'SKYP Production 01' },
+  { slug: 'whynot', variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', localSrc: '/newgalleryimages/optimized/02496-00523.jpg', name: 'SKYP Production 02' },
+  { slug: 'whynot-teaser-spitting', variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', localSrc: '/newgalleryimages/optimized/02496-00873.jpg', name: 'SKYP Production 03' },
+  { slug: 'sl-vanlife-campaign-full', localSrc: '/newgalleryimages/optimized/02496-00897.jpg', name: 'SKYP Production 04' },
+  { slug: 'raymon-tarok-mainclip', variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d', localSrc: '/newgalleryimages/optimized/DSC02661.JPG', name: 'SKYP Production 05' },
+  { slug: 'eriot-madeira-mainclip-social', localSrc: '/newgalleryimages/optimized/DSC02666.JPG', name: 'SKYP Production 06' },
 ]
 
 const CORNER_VARIANTS = [
@@ -50,14 +51,14 @@ function ArrowIcon() {
 
 function ProjectItem({ p }: { p: Project }) {
   const v = p.variant ? ` ${p.variant}` : ''
-  const img = `${p.base}.${p.ext}`
-  const set = srcSet(p.base, p.ext, p.widths, p.full)
+  const img = p.localSrc ?? `${p.base}.${p.ext}`
+  const set = p.localSrc ? undefined : srcSet(p.base!, p.ext!, p.widths!, p.full!)
   return (
     <div role="listitem" className="projects_item_wrap w-dyn-item">
       <div data-modal-trigger={p.slug} className="projects_item">
         <div className={`projects_item_outer${v}`}>
           <div className="projects_item_visual_wrap">
-            <img src={img} loading="lazy" alt="" sizes="(max-width: 1920px) 100vw, 1920px" srcSet={set} className="u-cover" />
+            <img src={img} loading="lazy" alt={p.localSrc ? p.name : ''} {...(set ? { sizes: '(max-width: 1920px) 100vw, 1920px', srcSet: set } : {})} className="u-cover" />
             <div className="projects_item_visual_gradient" />
           </div>
           <div className="projects_item_corners">
@@ -79,10 +80,14 @@ function ProjectItem({ p }: { p: Project }) {
               <div className="project_dialog_slot">
                 <div className="project_dialog_visuals_wrap">
                   <div className="project_dialog_thumbnail_wrap">
-                    <img loading="lazy" src={img} alt="" sizes="100vw" srcSet={set} className="project_dialog_thumbnail_img" />
+                    <img loading="lazy" src={img} alt="" {...(set ? { sizes: '100vw', srcSet: set } : {})} className="project_dialog_thumbnail_img" />
                   </div>
                   <div className={`project_dialog_video_wrap${v}`}>
-                    <video src={`${VIDEOS}/${p.video}`} playsInline autoPlay loop muted preload="metadata" className="u-video" />
+                    {p.video ? (
+                      <video src={`${VIDEOS}/${p.video}`} playsInline autoPlay loop muted preload="metadata" className="u-video" />
+                    ) : (
+                      <img loading="lazy" src={img} alt={p.name} className="project_dialog_still_img" />
+                    )}
                   </div>
                   <div className="project_dialog_visual_overlay is-top" />
                   <div className="project_dialog_visual_overlay" />

@@ -97,7 +97,7 @@ import ClientLogoList from './ClientLogoList.tsx'
 
                                             <MainButton label="See more work" />
 
-                                            <ClickableWrap />
+                                            <ClickableWrap to="/projects" ariaLabel="See more work" />
 
                                             <ButtonIcon position="right" />
                                         </div>

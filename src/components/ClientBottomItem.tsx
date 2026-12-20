@@ -8,9 +8,13 @@ import Img from './Img.tsx'
 // Component
 
         function ClientBottomItem({
-            imageId
+            imageId,
+            src,
+            alt,
         }: {
-            imageId: string;
+            imageId?: string;
+            src?: string;
+            alt?: string;
         }) {
             return (
                 <div
@@ -23,7 +27,16 @@ import Img from './Img.tsx'
                         </div>
                     </div>
                     <div className={"clients_bottom_logo"}>
-                        <Img id={imageId} />
+                        {src ? (
+                            <img
+                                loading="lazy"
+                                alt={alt || "Client Logo"}
+                                className="u-object-fit-contain"
+                                src={src}
+                            />
+                        ) : (
+                            <Img id={imageId} />
+                        )}
                     </div>
                 </div>
             );

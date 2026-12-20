@@ -1,5 +1,6 @@
 import React from 'react'
 import type { JSX } from 'react/jsx-runtime'
+import { Link } from 'react-router-dom'
 
 import Curved_arrow_turn_right from './icons/Curved_arrow_turn_right.tsx'
 
@@ -7,10 +8,21 @@ import Curved_arrow_turn_right from './icons/Curved_arrow_turn_right.tsx'
 // Component
 
         function CallToAction({
-            text
+            text,
+            to = "/contact#contact-form"
         }: {
             text: string;
+            to?: string;
         }) {
+            const handleClick = () => {
+                const el = document.getElementById('contact-form') || document.getElementById('wf-form-Contact-Form');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const firstInput = el.querySelector<HTMLElement>('input, textarea');
+                    firstInput?.focus({ preventScroll: true });
+                }
+            };
+
             return (
                 <div
                     data-trigger={"hover focus"}
@@ -31,9 +43,12 @@ import Curved_arrow_turn_right from './icons/Curved_arrow_turn_right.tsx'
                         </div>
                     </div>
                     <div className={"clickable_wrap u-cover-absolute"}>
-                        <a className={"clickable_link w-inline-block"}>
-
-                        </a>
+                        <Link
+                            to={to}
+                            aria-label={text}
+                            className={"clickable_link w-inline-block"}
+                            onClick={handleClick}
+                        />
                     </div>
                 </div>
             );
