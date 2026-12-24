@@ -17,6 +17,20 @@ jobs:
         with:
           lfs: true
 
+      - name: Pull Git LFS videos and verify binary files
+        run: |
+          git lfs pull -I "public/assets/*"
+          git lfs checkout "public/assets/*"
+          ls -lh public/assets/*.mp4
+          for f in public/assets/*.mp4; do
+            size=$(wc -c < "$f")
+            if [ "$size" -lt 10000 ]; then
+              echo "ERROR: $f is still an LFS pointer ($size bytes)"
+              head -n 5 "$f"
+              exit 1
+            fi
+          done
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -38,7 +52,7 @@ jobs:
             printf '%s\n' "$oversized" | while IFS= read -r file; do
               echo "Compressing $file ($(du -h "$file" | cut -f1)) to stay under GitHub 100MB limit..."
               tmp="${file}.tmp.mp4"
-              ffmpeg -y -i "$file" -c:v libx264 -crf 24 -preset veryfast -movflags +faststart -c:a aac -b:a 128k "$tmp" </dev/null
+              ffmpeg -y -i "$file" -vf "scale='min(1920,iw)':-2" -c:v libx264 -crf 24 -preset veryfast -movflags +faststart -c:a aac -b:a 128k "$tmp" </dev/null
               mv "$tmp" "$file"
               echo "Compressed size: $(du -h "$file" | cut -f1)"
             done
