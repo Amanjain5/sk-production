@@ -572,8 +572,11 @@ function initInsightCarousel(): Cleanup {
     slides.forEach((s, i) => {
       s.classList.toggle('is-active', i === index)
       const v = s.querySelector('video')
-      if (i === index) v?.play().catch(() => {})
-      else v?.pause()
+      if (v && (v.getAttribute('src') || v.querySelector('source'))) {
+        v.muted = true
+        v.loop = true
+        v.play().catch(() => {})
+      }
       const iframe = s.querySelector('iframe')
       if (iframe?.contentWindow) {
         iframe.contentWindow.postMessage(JSON.stringify({ method: i === index ? 'play' : 'pause' }), '*')

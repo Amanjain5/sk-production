@@ -35,6 +35,7 @@ import VideoImageLink from './VideoImageLink.tsx'
                         poster="images/e017eebb-630d-4573-85f4-b688e25c8601.jpg"
                         imageId="42"
                         title="OVA — LIFESTYLE AD CAMPAIGN"
+                        videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4"
                     />
                 </div>
             );
