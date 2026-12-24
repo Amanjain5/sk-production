@@ -134,14 +134,37 @@ html.is-loading, html.is-loading body { overflow: hidden !important; }
   }
 }
 
-/* Ensure window is the sole vertical scroll container */
-html {
+/* Ensure window is the sole vertical scroll container without horizontal viewport expansion (iOS Safari fix) */
+html,
+body,
+.page_wrap,
+.page_main {
+  max-width: 100% !important;
   overflow-x: clip !important;
 }
 
-body,
-.page_wrap {
-  overflow: visible !important;
+.u-section,
+.footer_wrap {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+.partner_bottom_logo {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.fact_center_wrap,
+.fact_center_number_wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.problem_center_logo {
+  max-width: 100% !important;
+  overflow: hidden !important;
 }
 
 /* Gallery: keep original horizontal collage, scrub horizontally via vertical scroll */
@@ -325,12 +348,26 @@ a, button, [role="button"] {
     font-size: 0.8125rem !important;
   }
 
-  /* Prevent 100vw full-bleed rules from overflowing padded containers */
+  /* Prevent 100vw full-bleed rules and wide carousels from expanding mobile Safari viewport */
   .partner_bottom_logo,
   .fact_center_gradient,
   .insight_line_horizontal {
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  .insight_content_wrap,
+  .insight_slider {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    clip-path: inset(0px) !important;
+  }
+
+  .problem_center_wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
   }
 
   .problem_wrap.u-section,
