@@ -211,8 +211,8 @@ body,
 /* Floating WhatsApp button (bottom-left across all pages) */
 .floating-whatsapp {
   position: fixed;
-  left: 1.5rem;
-  bottom: 1.5rem;
+  left: max(1.5rem, env(safe-area-inset-left));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
   z-index: 9990;
   width: 3.25rem;
   height: 3.25rem;
@@ -243,10 +243,483 @@ html.is-loading .floating-whatsapp {
 
 @media (max-width: 767px) {
   .floating-whatsapp {
-    left: 1rem;
-    bottom: 1rem;
-    width: 2.875rem;
-    height: 2.875rem;
+    left: max(0.875rem, env(safe-area-inset-left));
+    bottom: max(0.875rem, env(safe-area-inset-bottom));
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* Modal close button for mobile + desktop dialogs */
+.modal_close_btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 20;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 15, 15, 0.82);
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal_close_btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Mobile & Tablet Responsive Overrides (iPhone Safari + Android Chrome) */
+html, body {
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+a, button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Keep top navbar visible and responsive at every viewport width */
+.nav_desktop_wrap {
+  display: block !important;
+}
+
+@media (max-width: 991px) {
+  .nav_desktop_wrap {
+    margin-top: max(0.75rem, env(safe-area-inset-top)) !important;
+    padding-inline: 0.75rem;
+  }
+
+  .nav_desktop_contain {
+    width: 100% !important;
+    max-width: 34rem !important;
+    padding: 0.45rem 0.75rem !important;
+  }
+
+  .nav_desktop_layout {
+    gap: 0.75rem !important;
+    height: auto !important;
+    min-height: 2.65rem;
+    justify-content: space-between !important;
+  }
+
+  .nav_desktop_logo {
+    width: 4.5rem !important;
+  }
+
+  .nav_links_wrap,
+  .nav_links_wrap:where(.w-variant-23049969-09ac-2789-520b-3c6ae895bbc6) {
+    gap: 0.75rem !important;
+    justify-content: flex-end !important;
+  }
+
+  .nav_links_text {
+    font-size: 0.8125rem !important;
+  }
+
+  /* Prevent 100vw full-bleed rules from overflowing padded containers */
+  .partner_bottom_logo,
+  .fact_center_gradient,
+  .insight_line_horizontal {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .problem_wrap.u-section,
+  .partner_wrap.u-section,
+  .fact_wrap.u-section,
+  .services_wrap.u-section,
+  .insight_wrap.u-section,
+  .cta_wrap.u-section,
+  .footer_wrap {
+    overflow-x: clip !important;
+  }
+
+  /* Fix Services card flexing sideways on tablet/mobile */
+  .services_item.u-grid-custom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+    padding: 1.75rem 0 2.75rem !important;
+    width: 100% !important;
+  }
+
+  .services_title_wrap {
+    order: -2 !important;
+    width: 100% !important;
+    gap: 0.75rem !important;
+  }
+
+  .services_visual_wrap {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+  }
+
+  .services_desc_wrap {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Enable General Application button on mobile/tablet */
+  .button_main_wrap:where(.w-variant-6eb05a7b-5c98-294e-8376-07f18bd800a8) {
+    pointer-events: auto !important;
+  }
+
+  .button_main_element:where(.w-variant-6eb05a7b-5c98-294e-8376-07f18bd800a8) {
+    transform: none !important;
+    padding: 0.75rem 1.25rem !important;
+  }
+
+  /* Home Gallery stacked clean grid on tablet/mobile */
+  .galllery_layout {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.625rem !important;
+  }
+
+  .galllery_vertical.u-flex-vertical-nowrap {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 0.625rem !important;
+    overflow: visible !important;
+  }
+
+  .galllery_horizontal {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 0.625rem !important;
+  }
+
+  .galllery_item,
+  .galllery_item.is-1,
+  .galllery_item.is-2,
+  .galllery_item.is-3,
+  .galllery_item.is-4,
+  .galllery_item.is-5,
+  .galllery_item.is-6,
+  .galllery_item.is-7,
+  .galllery_item.is-8,
+  .galllery_item.is-9 {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .galllery_item.is-1,
+  .galllery_item.is-4,
+  .galllery_item.is-7,
+  .galllery_item.is-8 {
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  .galllery_item.is-2,
+  .galllery_item.is-5,
+  .galllery_item.is-9 {
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .galllery_item.is-3,
+  .galllery_item.is-6 {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Prevent iOS Safari automatic zoom when tapping form inputs */
+  input, textarea, select, .form_main_field, .w-input, .w-select {
+    font-size: max(16px, 1rem) !important;
+  }
+
+  .nav_desktop_contain {
+    padding: 0.4rem 0.65rem !important;
+  }
+
+  .nav_desktop_layout {
+    gap: 0.5rem !important;
+  }
+
+  .nav_desktop_logo {
+    width: 4rem !important;
+  }
+
+  .nav_links_wrap,
+  .nav_links_wrap:where(.w-variant-23049969-09ac-2789-520b-3c6ae895bbc6) {
+    gap: 0.55rem !important;
+  }
+
+  .nav_links_text {
+    font-size: 0.72rem !important;
+  }
+
+  /* Hero section */
+  .hero_wrap.u-section {
+    height: auto !important;
+    min-height: 100svh;
+  }
+
+  .hero_contain.u-container {
+    min-height: 100svh;
+    padding-top: 6.5rem !important;
+    padding-bottom: 2.25rem !important;
+    justify-content: flex-end;
+  }
+
+  .hero_content_heading,
+  .hero_content_heading.u-text-style-display {
+    font-size: clamp(2.1rem, 9.5vw, 3.25rem) !important;
+    max-width: 100% !important;
+  }
+
+  .hero_content_bottom {
+    pointer-events: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1.25rem !important;
+  }
+
+  .hero_time_wrap {
+    align-self: flex-start;
+  }
+
+  /* Partner section */
+  .partner_contain.u-container {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .partner_layout {
+    gap: 2.5rem !important;
+  }
+
+  .partner_center_visual {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .partner_center_content_wrap {
+    margin-right: 0 !important;
+    width: 100%;
+  }
+
+  .button_large_text.u-text-style-h3 {
+    font-size: clamp(1.3rem, 5.5vw, 1.85rem) !important;
+  }
+
+  /* Problem 5-phone section */
+  .problem_contain.u-container {
+    padding-top: 3rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .problem_center_wrap {
+    min-height: 27rem !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  .problem_center_logo {
+    height: 12rem !important;
+    margin-inline: 0 !important;
+  }
+
+  .problem_bottom_wrap {
+    grid-template-columns: 1fr !important;
+    display: grid !important;
+    gap: 1.75rem !important;
+    padding-inline: 0 !important;
+  }
+
+  /* Fact 1.7s section */
+  .fact_wrap.u-section {
+    min-height: auto !important;
+  }
+
+  .fact_contain.u-container {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .fact_center_number_text {
+    font-size: clamp(3.25rem, 15vw, 5.5rem) !important;
+  }
+
+  .fact_center_number_text_wrap {
+    width: auto !important;
+    min-width: 8.25rem;
+    padding-inline: 1rem !important;
+  }
+
+  /* SKYP Originals carousel */
+  .insight_contain.u-container {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .insight_layout {
+    gap: 2rem !important;
+  }
+
+  .insight_content_wrap {
+    gap: 1rem;
+  }
+
+  .insight_item {
+    max-width: calc(100vw - 2rem) !important;
+    padding: 0.5rem !important;
+  }
+
+  .insight_nav_wrap {
+    position: static !important;
+    width: auto !important;
+    gap: 1.25rem;
+    justify-content: center;
+    margin-top: 0.25rem;
+    pointer-events: auto !important;
+  }
+
+  /* CTA section */
+  .cta_wrap.u-section {
+    min-height: auto !important;
+    padding-block: 3rem !important;
+  }
+
+  .cta_copy_wrap {
+    margin-bottom: 2rem !important;
+  }
+
+  .button_cta_text {
+    font-size: clamp(1.35rem, 6.2vw, 3rem) !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  .button_cta_text:where(.w-variant-85e5cda1-3aa4-d008-e746-b612baa98508) {
+    font-size: clamp(1.2rem, 5.5vw, 2.25rem) !important;
+  }
+
+  .button_cta_element {
+    gap: 0.75rem !important;
+    justify-content: center;
+  }
+
+  /* Footer */
+  .footer_contain.u-container {
+    gap: 2rem !important;
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .footer_layout,
+  .footer_top_wrap.u-grid-custom {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .footer_content {
+    height: auto !important;
+    max-height: none !important;
+    gap: 2rem !important;
+    width: 100%;
+  }
+
+  .footer_content_top {
+    gap: 2rem !important;
+    width: 100%;
+  }
+
+  .footer_content_btn_wrap,
+  .footer_content_button_wrap {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .footer_content_button_wrap .button_link_text {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .footer_nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+
+  .footer_logo_wrap {
+    order: 999;
+    height: auto !important;
+    margin-top: 0.5rem !important;
+    justify-content: flex-start !important;
+  }
+
+  .footer_logo_img {
+    width: 8.5rem !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .nav_desktop_contain {
+    padding: 0.35rem 0.55rem !important;
+  }
+
+  .nav_desktop_layout {
+    gap: 0.35rem !important;
+  }
+
+  .nav_desktop_logo {
+    width: 3.5rem !important;
+  }
+
+  .nav_links_wrap,
+  .nav_links_wrap:where(.w-variant-23049969-09ac-2789-520b-3c6ae895bbc6) {
+    gap: 0.45rem !important;
+  }
+
+  .nav_links_link {
+    min-height: 36px;
+    align-items: center;
+  }
+
+  .nav_links_text {
+    font-size: 0.67rem !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Tight 360px-430px phone adjustments for 5 fanned phones */
+  .problem_center_wrap {
+    min-height: 22rem !important;
+  }
+
+  .problem_phone_item {
+    max-width: 8.25rem !important;
+  }
+
+  .problem_phone_item:nth-child(1) { transform: scale(0.66) translateX(52%) !important; margin-right: -2rem !important; }
+  .problem_phone_item:nth-child(2) { transform: scale(0.83) translateX(20%) !important; margin-right: -1rem !important; }
+  .problem_phone_item:nth-child(4) { transform: scale(0.83) translateX(-20%) !important; margin-left: -1rem !important; }
+  .problem_phone_item:nth-child(5) { transform: scale(0.66) translateX(-52%) !important; margin-left: -2rem !important; }
+
+  /* Stack Home gallery photos 1-per-row on small phones so every image is large & sharp */
+  .galllery_horizontal,
+  .galllery_horizontal.is-v-1 {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
   }
 }
 

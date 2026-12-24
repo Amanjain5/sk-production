@@ -588,6 +588,15 @@ function initInsightCarousel(): Cleanup {
   prevBtn?.addEventListener('click', onPrev)
   nextBtn?.addEventListener('click', onNext)
   const clickSlide = slides.map((s, i) => { const h = () => { if (i !== index) { index = i; apply(true) } }; s.addEventListener('click', h); return h })
+  let touchX = 0, touchY = 0
+  const onTouchStart = (e: TouchEvent) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY }
+  const onTouchEnd = (e: TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - touchX
+    const dy = e.changedTouches[0].clientY - touchY
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1)
+  }
+  slider.addEventListener('touchstart', onTouchStart, { passive: true })
+  slider.addEventListener('touchend', onTouchEnd, { passive: true })
   const onResize = () => apply(false)
   window.addEventListener('resize', onResize)
   apply(false)
@@ -595,6 +604,8 @@ function initInsightCarousel(): Cleanup {
     prevBtn?.removeEventListener('click', onPrev)
     nextBtn?.removeEventListener('click', onNext)
     slides.forEach((s, i) => s.removeEventListener('click', clickSlide[i]))
+    slider.removeEventListener('touchstart', onTouchStart)
+    slider.removeEventListener('touchend', onTouchEnd)
     window.removeEventListener('resize', onResize)
   }
 }
@@ -688,12 +699,34 @@ function initTestimonialSlider(): Cleanup {
   const onPrev = () => go(-1), onNext = () => go(1)
   prev?.addEventListener('click', onPrev)
   next?.addEventListener('click', onNext)
+  const clickAvatars = avatars.map((a, i) => {
+    const h = () => {
+      if (i === index) return
+      const rel = (i - index + n) % n
+      go(rel === n - 1 ? -1 : 1)
+    }
+    a.style.cursor = 'pointer'
+    a.addEventListener('click', h)
+    return h
+  })
+  let touchX = 0, touchY = 0
+  const onTouchStart = (e: TouchEvent) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY }
+  const onTouchEnd = (e: TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - touchX
+    const dy = e.changedTouches[0].clientY - touchY
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1)
+  }
+  wrap.addEventListener('touchstart', onTouchStart, { passive: true })
+  wrap.addEventListener('touchend', onTouchEnd, { passive: true })
   const onResize = () => render(0, true)
   window.addEventListener('resize', onResize)
   render(1, true)
   return () => {
     prev?.removeEventListener('click', onPrev)
     next?.removeEventListener('click', onNext)
+    avatars.forEach((a, i) => a.removeEventListener('click', clickAvatars[i]))
+    wrap.removeEventListener('touchstart', onTouchStart)
+    wrap.removeEventListener('touchend', onTouchEnd)
     window.removeEventListener('resize', onResize)
   }
 }

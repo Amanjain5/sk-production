@@ -76,6 +76,14 @@ function ProjectItem({ p }: { p: Project }) {
         <div className="project_dialog_inner">
           <div data-modal-close="" className="project_dialog_backdrop" />
           <div className="project_dialog_content is-fit">
+            <button
+              type="button"
+              data-modal-close=""
+              aria-label="Close project preview"
+              className="modal_close_btn"
+            >
+              ×
+            </button>
             <div data-modal-scroll="" className="project_dialog_scroll">
               <div className="project_dialog_slot">
                 <div className="project_dialog_visuals_wrap">

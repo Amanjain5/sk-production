@@ -351,6 +351,14 @@ function TeamSection() {
         <div className="modal_inner">
           <div data-modal-close="" className="modal_backdrop"></div>
           <div className="modal_content">
+            <button
+              type="button"
+              data-modal-close=""
+              aria-label="Close application modal"
+              className="modal_close_btn"
+            >
+              ×
+            </button>
             <div data-modal-scroll="" className="modal_scroll">
               <div className="modal_slot">
                 <div className="apply_modal">

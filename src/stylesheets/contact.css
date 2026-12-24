@@ -36,10 +36,18 @@ textarea.w-input, textarea.w-select { height: auto; }
 .contact_bg_blur { z-index: 2; height: 170%; position: absolute; inset: auto 0% 0%; }
 
 @media screen and (max-width: 991px) {
-  .contact_grid_wrap.u-grid-custom { display: flex; flex-direction: column; }
+  .contact_grid_wrap.u-grid-custom { display: flex; flex-direction: column; row-gap: 2.5rem; }
   .contact_bg_wrap { height: 50%; }
 }
 @media screen and (max-width: 767px) {
-  .contact_item { gap: 0.25rem; }
+  .contact_contain.u-container { padding-top: 7.5rem; padding-bottom: 4rem; }
+  .contact_layout h1 { font-size: clamp(2.25rem, 11vw, 3.75rem); }
+  .contact_line_wrap { margin-top: 1.5rem; margin-bottom: 2rem; }
+  .contact_item { gap: 0.25rem; max-width: 100%; }
+  .contact_item .button_link_text { white-space: normal; word-break: break-word; overflow-wrap: anywhere; text-align: left; }
   .u-max-width-none-mobile { max-width: none !important; }
+}
+@media screen and (max-width: 479px) {
+  .contact_form_col.u-grid-autofill { grid-template-columns: 1fr; }
+  .contact_form_block { padding: 1.25rem 1rem; }
 }
