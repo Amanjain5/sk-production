@@ -557,8 +557,6 @@ function initInsightCarousel(): Cleanup {
   if (!slider || !track) return () => {}
   const slides = Array.from(track.querySelectorAll<HTMLElement>('.insight_item'))
   const [prevBtn, nextBtn] = Array.from(document.querySelectorAll<HTMLElement>('.insight_nav_wrap .button_arrow_wrap'))
-  const sources: (string | null)[] = ['eriot-madeira']
-  slides.forEach((s, i) => { const v = s.querySelector('video'); const src = sources[i]; if (v && src) { setVideoSrc(v, `${VID}${src}.mp4`); v.loop = true } })
   let index = Math.min(1, slides.length - 1)
   const apply = (animate: boolean) => {
     const sr = slider.getBoundingClientRect()

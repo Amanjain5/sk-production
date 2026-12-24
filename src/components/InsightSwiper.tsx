@@ -10,15 +10,16 @@ import VideoImageLink from './VideoImageLink.tsx'
             return (
                 <div role="list" className="swiper-wrapper w-dyn-items">
                     <InsightItem
-                        poster="images/5201e8e2-7350-4bc7-b35d-6ad24122abef.jpg"
+                        poster="https://drive.google.com/thumbnail?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&sz=w1280"
                         imageId="38"
                         title="REEBOK INDIA — BRAND CAMPAIGN"
+                        embedUrl="https://drive.google.com/file/d/1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ/preview?autoplay=1"
                     />
                     <InsightItem
-                        poster="https://drive.google.com/thumbnail?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&sz=w1280"
+                        poster="images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg"
                         imageId="39"
                         title="MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM"
-                        embedUrl="https://drive.google.com/file/d/1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ/preview?autoplay=1"
+                        videoSrc="/assets/video-optimized/madhuri-oil-diwali.mp4"
                     />
                     <InsightItem
                         poster="images/293ec0cb-9ac8-438a-9d35-415dfcc63e84.jpg"
@@ -47,11 +48,13 @@ import VideoImageLink from './VideoImageLink.tsx'
             imageId,
             title,
             embedUrl,
+            videoSrc,
         }: {
             poster: string;
             imageId: string;
             title: string;
             embedUrl?: string;
+            videoSrc?: string;
         }) {
             const [isPlaying, setIsPlaying] = React.useState(false);
 
@@ -157,11 +160,13 @@ import VideoImageLink from './VideoImageLink.tsx'
                             )
                         ) : (
                             <video
+                                src={videoSrc}
+                                autoPlay={Boolean(videoSrc)}
                                 playsInline
                                 loop
                                 muted
-                                preload="metadata"
-                                poster={poster}
+                                preload={videoSrc ? "auto" : "metadata"}
+                                poster={videoSrc ? undefined : poster}
                                 className="u-video"
                             >
                             </video>
