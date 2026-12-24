@@ -15,7 +15,7 @@ import VideoImageLink from './VideoImageLink.tsx'
                         title="REEBOK INDIA — BRAND CAMPAIGN"
                     />
                     <InsightItem
-                        poster="images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg"
+                        poster="https://drive.google.com/thumbnail?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&sz=w1280"
                         imageId="39"
                         title="MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM"
                         embedUrl="https://drive.google.com/file/d/1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ/preview?autoplay=1"
@@ -53,6 +53,8 @@ import VideoImageLink from './VideoImageLink.tsx'
             title: string;
             embedUrl?: string;
         }) {
+            const [isPlaying, setIsPlaying] = React.useState(false);
+
             return (
                 <div
                     data-stroke="corner-hover"
@@ -65,25 +67,94 @@ import VideoImageLink from './VideoImageLink.tsx'
                         style={{ position: "relative" }}
                     >
                         {embedUrl ? (
-                            <div style={{ width: "100%", height: "100%", position: "relative" }}>
-                                <iframe
-                                    src={embedUrl}
-                                    width="100%"
-                                    height="100%"
-                                    allow="autoplay; fullscreen"
-                                    allowFullScreen
-                                    className="border-0"
+                            isPlaying ? (
+                                <div style={{ width: "100%", height: "100%", position: "relative" }}>
+                                    <iframe
+                                        src={embedUrl}
+                                        width="100%"
+                                        height="100%"
+                                        allow="autoplay; fullscreen"
+                                        allowFullScreen
+                                        className="border-0"
+                                        style={{
+                                            position: "absolute",
+                                            top: 0,
+                                            left: 0,
+                                            width: "100%",
+                                            height: "100%",
+                                            border: "none",
+                                        }}
+                                        title={title}
+                                    />
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    aria-label={`Play ${title}`}
+                                    onClick={(e) => {
+                                        const item = e.currentTarget.closest('.insight_item');
+                                        if (!item || item.classList.contains('is-active')) {
+                                            setIsPlaying(true);
+                                        }
+                                    }}
                                     style={{
-                                        position: "absolute",
-                                        top: 0,
-                                        left: 0,
+                                        position: "relative",
                                         width: "100%",
                                         height: "100%",
+                                        padding: 0,
                                         border: "none",
+                                        background: "#000",
+                                        cursor: "pointer",
+                                        display: "block",
                                     }}
-                                    title={title}
-                                />
-                            </div>
+                                >
+                                    <img
+                                        src={poster}
+                                        alt={title}
+                                        onError={(e) => {
+                                            if (!e.currentTarget.dataset.fallbackApplied) {
+                                                e.currentTarget.dataset.fallbackApplied = "1";
+                                                e.currentTarget.src = "images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg";
+                                            }
+                                        }}
+                                        style={{
+                                            width: "100%",
+                                            height: "100%",
+                                            objectFit: "cover",
+                                            display: "block",
+                                        }}
+                                    />
+                                    <span
+                                        aria-hidden="true"
+                                        style={{
+                                            position: "absolute",
+                                            inset: 0,
+                                            display: "flex",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                            background: "rgba(0, 0, 0, 0.22)",
+                                        }}
+                                    >
+                                        <span
+                                            style={{
+                                                width: "56px",
+                                                height: "56px",
+                                                borderRadius: "9999px",
+                                                background: "rgba(18, 18, 18, 0.78)",
+                                                border: "1px solid rgba(255, 255, 255, 0.35)",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                                backdropFilter: "blur(4px)",
+                                            }}
+                                        >
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" style={{ marginLeft: "2px" }}>
+                                                <path d="M8 5v14l11-7z" />
+                                            </svg>
+                                        </span>
+                                    </span>
+                                </button>
+                            )
                         ) : (
                             <video
                                 playsInline
