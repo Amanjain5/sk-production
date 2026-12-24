@@ -453,7 +453,8 @@ a, button, [role="button"] {
   .galllery_item.is-6,
   .galllery_item.is-7,
   .galllery_item.is-8,
-  .galllery_item.is-9 {
+  .galllery_item.is-9,
+  .galllery_item.is-10 {
     width: 100% !important;
     height: auto !important;
   }
@@ -467,7 +468,8 @@ a, button, [role="button"] {
 
   .galllery_item.is-2,
   .galllery_item.is-5,
-  .galllery_item.is-9 {
+  .galllery_item.is-9,
+  .galllery_item.is-10 {
     aspect-ratio: 16 / 10 !important;
   }
 

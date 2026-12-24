@@ -3171,28 +3171,48 @@ img {
 .galllery_item.is-1 {
   aspect-ratio: 398 / 498;
   height: 100%;
+  min-height: 0;
 }
 .galllery_item.is-2 {
   aspect-ratio: 784 / 498;
+  height: 100%;
+  min-height: 0;
 }
 .galllery_item.is-3 {
   aspect-ratio: 1192 / 510;
   height: calc(50% - 5px);
+  min-height: 0;
 }
 .galllery_item.is-4 {
   aspect-ratio: 812 / 1014;
   height: 100%;
+  min-height: 0;
 }
 .galllery_item.is-5 {
   aspect-ratio: 904 / 600;
+  height: calc(60% - 0.625rem);
+  min-height: 0;
 }
 .galllery_item.is-6 {
   aspect-ratio: 904 / 408;
   height: 40%;
+  min-height: 0;
+}
+.galllery_item.is-7,
+.galllery_item.is-8 {
+  aspect-ratio: 3 / 4;
+  height: 100%;
+  min-height: 0;
 }
 .galllery_item.is-9 {
   aspect-ratio: 820 / 628;
   height: 54%;
+  min-height: 0;
+}
+.galllery_item.is-10 {
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 0;
 }
 .cta_wrap.u-section {
   z-index: 1;

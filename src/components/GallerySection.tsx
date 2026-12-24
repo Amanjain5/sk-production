@@ -32,11 +32,9 @@ import GalleryItem from './GalleryItem.tsx'
                             />
 
                             <GalleryColumn
-                                type="stacked"
-                                firstVariant="5"
-                                firstImgId="49"
-                                secondVariant="6"
-                                secondImgId="50"
+                                type="single"
+                                firstVariant="10"
+                                firstImgId="50"
                             />
 
                             <GalleryColumn

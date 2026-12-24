@@ -25,7 +25,7 @@ type Project = {
 }
 
 const PROJECTS: Project[] = [
-  { slug: 'dt-swiss-fr', localSrc: '/newgalleryimages/optimized/02496-00461.jpg', name: 'SKYP Production 01' },
+  { slug: 'dt-swiss-fr', localSrc: '/newgalleryimages/optimized/02496-00628.jpg', name: 'SKYP Production 01' },
   { slug: 'whynot', variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', localSrc: '/newgalleryimages/optimized/02496-00523.jpg', name: 'SKYP Production 02' },
   { slug: 'whynot-teaser-spitting', variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', localSrc: '/newgalleryimages/optimized/02496-00873.jpg', name: 'SKYP Production 03' },
   { slug: 'sl-vanlife-campaign-full', localSrc: '/newgalleryimages/optimized/02496-00897.jpg', name: 'SKYP Production 04' },

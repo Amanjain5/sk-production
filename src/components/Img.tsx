@@ -271,12 +271,9 @@ export const Img = ({ id }) => {
             <img loading={"eager"} decoding={"async"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH00353.jpg"}></img>
         );
     case "49":
-        return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/newgalleryimages/optimized/02496-00461.jpg"}></img>
-        );
     case "50":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/newgalleryimages/optimized/02496-00628.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00628.jpg"}></img>
         );
     case "51":
         return (
@@ -308,7 +305,7 @@ export const Img = ({ id }) => {
         );
     case "58":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/02496-01051.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 0%" }} src={"/newgalleryimages/optimized/02496-01051.jpg"}></img>
         );
     case "59":
         return (
