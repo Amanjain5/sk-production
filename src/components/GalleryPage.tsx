@@ -1,37 +1,40 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../stylesheets/gallery.css'
 
 const CDN = 'https://cdn.prod.website-files.com/6a017aab5e6bd1ba8a0e742e'
-const CMS = 'https://cdn.prod.website-files.com/6a017aaf5e6bd1ba8a0e74f5'
-const VIDEOS = 'https://cdn.jsdelivr.net/gh/INSYNC-Development/asset@main/snacked-studios/videos'
-
-const SHOT_WIDTHS = [500, 800, 1080, 1600, 2000, 2600, 3200]
-
-function srcSet(base: string, ext: string, widths: number[], full: number) {
-  return [...widths.map((w) => `${base}-p-${w}.${ext} ${w}w`), `${base}.${ext} ${full}w`].join(', ')
-}
-
 type Project = {
   slug: string
   variant?: string
-  base?: string
-  ext?: string
-  widths?: number[]
-  full?: number
-  localSrc?: string
-  video?: string
+  driveId: string
   name: string
 }
 
-const PROJECTS: Project[] = [
-  { slug: 'dt-swiss-fr', localSrc: '/newgalleryimages/optimized/02496-00628.webp', name: 'SKYP Production 01' },
-  { slug: 'whynot', variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', localSrc: '/newgalleryimages/optimized/02496-00523.webp', name: 'SKYP Production 02' },
-  { slug: 'whynot-teaser-spitting', variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', localSrc: '/newgalleryimages/optimized/02496-00873.webp', name: 'SKYP Production 03' },
-  { slug: 'sl-vanlife-campaign-full', localSrc: '/newgalleryimages/optimized/02496-00897.webp', name: 'SKYP Production 04' },
-  { slug: 'raymon-tarok-mainclip', variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d', localSrc: '/newgalleryimages/optimized/DSC02661.webp', name: 'SKYP Production 05' },
-  { slug: 'eriot-madeira-mainclip-social', localSrc: '/newgalleryimages/optimized/DSC02666.webp', name: 'SKYP Production 06' },
-]
+const GALLERY_DRIVE_IDS = [
+  '1IuvsSjh7ig_aBuK-cAgvTKjEVwLDAY8T',
+  '1tV99oHtb8Az5AO3aH6iPzReUaGbfHlE0',
+  '1TD4Jg-K-T2u2cbXkv_hxdkCltJlusCUo',
+  '1-96I8HWodwp_1Ij4YGmO3jrYgxNVYA9G',
+  '1OG4jzqYISLX2fNGWb2czmeZrZhG9rCzt',
+  '1pAYcMWMQCRk70P2Cm0WeIHnCUglwuMS0',
+  '1hWyJ4cq2-QfYGJ4OQUHHWeNDKGRVMmBr',
+  '1Qh4fOgzLkePJE-y58-IaQZ1H-WTUWfu6',
+  '17ieZuoYYtXe48puYS4i96xycwi0jtt_0',
+  '17tdqX72flkNaH-YbzW8lnnEMJIB3zfqQ',
+  '1ZGIGji_6BUtDP6U6_XYCKZCFxnxLTm3p',
+  '1yaU0SRPgBzBn3P1SFW470JnnEyRzk0LN',
+  '1zfczpoM5XmB7p8Hp_9MsJFx5vBJ0VoDG',
+  '1MW2UcYLIVScUd_T5PwlxPl8dSPw3WMQz',
+  '1KOzNQuVeGz5eLyJd57UBvBfWWUP3qcCX',
+  '1eHiBN6VnnMFGTdoI4R-k6_3xa_qYd1yZ',
+] as const
+
+const PROJECTS: Project[] = GALLERY_DRIVE_IDS.map((driveId, index) => ({
+  slug: `skyp-film-${index + 1}`,
+  driveId,
+  name: `SKYP Production ${String(index + 1).padStart(2, '0')}`,
+  variant: [undefined, 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', undefined, 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d'][index % 5],
+}))
 
 const CORNER_VARIANTS = [
   '',
@@ -50,16 +53,27 @@ function ArrowIcon() {
 }
 
 function ProjectItem({ p }: { p: Project }) {
+  const [open, setOpen] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const v = p.variant ? ` ${p.variant}` : ''
-  const img = p.localSrc ?? `${p.base}.${p.ext}`
-  const set = p.localSrc ? undefined : srcSet(p.base!, p.ext!, p.widths!, p.full!)
+  const poster = `https://drive.google.com/thumbnail?id=${p.driveId}&sz=w1280`
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (open && dialog && !dialog.open) dialog.showModal()
+    if (!open && dialog?.open) dialog.close()
+  }, [open])
+
   return (
     <div role="listitem" className="projects_item_wrap w-dyn-item">
-      <div data-modal-trigger={p.slug} className="projects_item">
+      <div role="button" tabIndex={0} aria-label={`Watch ${p.name}`} onClick={() => setOpen(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true) } }} className="projects_item">
         <div className={`projects_item_outer${v}`}>
           <div className="projects_item_visual_wrap">
-            <img src={img} loading="lazy" alt={p.localSrc ? p.name : ''} {...(set ? { sizes: '(max-width: 1920px) 100vw, 1920px', srcSet: set } : {})} className="u-cover" />
+            <span className="projects_video_placeholder">{p.name}</span>
+            <img src={poster} loading="lazy" alt="" onError={(e) => { e.currentTarget.style.display = 'none' }} className="u-cover" />
             <div className="projects_item_visual_gradient" />
+            <span className="projects_video_play" aria-hidden="true">▶</span>
+            <span className="projects_video_caption">{p.name}</span>
           </div>
           <div className="projects_item_corners">
             <div data-stroke="corner" className="g_corner_wrap">
@@ -72,13 +86,13 @@ function ProjectItem({ p }: { p: Project }) {
           </div>
         </div>
       </div>
-      <dialog data-modal-target={p.slug} data-show-in-designer="false" className="project_dialog">
+      <dialog ref={dialogRef} onCancel={(e) => { e.preventDefault(); setOpen(false) }} onClose={() => setOpen(false)} className="project_dialog">
         <div className="project_dialog_inner">
-          <div data-modal-close="" className="project_dialog_backdrop" />
+          <div onClick={() => setOpen(false)} className="project_dialog_backdrop" />
           <div className="project_dialog_content is-fit">
             <button
               type="button"
-              data-modal-close=""
+              onClick={() => setOpen(false)}
               aria-label="Close project preview"
               className="modal_close_btn"
             >
@@ -88,14 +102,10 @@ function ProjectItem({ p }: { p: Project }) {
               <div className="project_dialog_slot">
                 <div className="project_dialog_visuals_wrap">
                   <div className="project_dialog_thumbnail_wrap">
-                    <img loading="lazy" src={img} alt="" {...(set ? { sizes: '100vw', srcSet: set } : {})} className="project_dialog_thumbnail_img" />
+                    <img loading="lazy" src={poster} alt="" className="project_dialog_thumbnail_img" />
                   </div>
                   <div className={`project_dialog_video_wrap${v}`}>
-                    {p.video ? (
-                      <video src={`${VIDEOS}/${p.video}`} playsInline autoPlay loop muted preload="metadata" className="u-video" />
-                    ) : (
-                      <img loading="lazy" src={img} alt={p.name} className="project_dialog_still_img" />
-                    )}
+                    {open && <iframe src={`https://drive.google.com/file/d/${p.driveId}/preview`} title={p.name} allow="autoplay; fullscreen" allowFullScreen className="project_dialog_video" />}
                   </div>
                   <div className="project_dialog_visual_overlay is-top" />
                   <div className="project_dialog_visual_overlay" />
@@ -127,26 +137,6 @@ function ProjectItem({ p }: { p: Project }) {
 }
 
 function GalleryPage() {
-  // Lightweight replacement for the lumos modal script: open/close project dialogs.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const t = e.target as HTMLElement
-      const trigger = t.closest<HTMLElement>('[data-modal-trigger]')
-      if (trigger) {
-        const d = document.querySelector<HTMLDialogElement>(`dialog[data-modal-target="${trigger.dataset.modalTrigger}"]`)
-        if (d && !d.open) { d.showModal(); d.querySelector('video')?.play().catch(() => {}) }
-        return
-      }
-      if (t.closest('[data-modal-close]')) {
-        const d = t.closest('dialog')
-        d?.querySelector('video')?.pause()
-        d?.close()
-      }
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [])
-
   return (
     <main className="page_main">
       <section className="project_hero_wrap u-section">
@@ -184,7 +174,7 @@ function GalleryPage() {
         <div className="projects_contain u-container">
           <div className="projects_layout">
             <div className="projects_list_wrap w-dyn-list">
-              <div data-masonry-list="" role="list" className="projects_list w-dyn-items">
+              <div role="list" className="projects_list w-dyn-items">
                 {PROJECTS.map((p) => <ProjectItem key={p.slug} p={p} />)}
               </div>
             </div>
