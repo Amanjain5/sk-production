@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom'
 import '../stylesheets/contact.css'
 
 const CDN = 'https://cdn.prod.website-files.com/6a017aab5e6bd1ba8a0e742e'
-const HERO = `${CDN}/6a040d54a2255cb3dc05012a_contact-hero`
 const TEXTURE = `${CDN}/6a326684e20ccff14d1f110b_615341e4ea439979f5325bf20556ac98_texture`
 
 function Arrow() {
@@ -76,12 +75,11 @@ export default function ContactPage() {
         <div className="contact_contain u-container">
           <div className="contact_bg_wrap">
             <img
-              loading="lazy"
-              sizes="100vw"
-              srcSet={`${HERO}-p-500.avif 500w, ${HERO}-p-800.avif 800w, ${HERO}-p-1080.avif 1080w, ${HERO}.avif 2880w`}
-              alt="Person riding a bicycle in a dark forest with tree branches in the foreground."
+              loading="eager"
+              decoding="async"
+              alt="Empty cane chair lit cleanly inside SKYP studio set"
               className="contact_bg_img"
-              src={`${HERO}.avif`}
+              src="/images/empty-cane-chair.webp"
             />
             <div className="contact_bg_overlay"></div>
             <div className="contact_bg_blur">

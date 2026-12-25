@@ -102,15 +102,19 @@ function initTagReveal(): Cleanup {
       }
     }))
   })
-  // Footer link items flicker in, staggered
+  // Footer link items flicker in, staggered (keep always visible on narrow/mobile screens)
   const footerItems = Array.from(document.querySelectorAll<HTMLElement>('.footer_group_item, footer [role="listitem"]'))
-  footerItems.forEach((item, i) => {
-    item.style.opacity = '0'
-    cleanups.push(onceInView(item, () => {
-      item.style.opacity = ''
-      flicker(item, (i % 8) * 100)
-    }))
-  })
+  if (window.innerWidth > 767) {
+    footerItems.forEach((item, i) => {
+      item.style.opacity = '0'
+      cleanups.push(onceInView(item, () => {
+        item.style.opacity = ''
+        flicker(item, (i % 8) * 100)
+      }, '0px 0px 120px 0px'))
+    })
+  } else {
+    footerItems.forEach((item) => { item.style.opacity = '' })
+  }
   return () => cleanups.forEach((c) => c())
 }
 
