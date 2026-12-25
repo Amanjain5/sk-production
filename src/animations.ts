@@ -394,8 +394,32 @@ function initHeroVideo(): Cleanup {
   Object.assign(video, { src: HERO_VIDEO_SRC, muted: true, loop: true, autoplay: true, playsInline: true, poster })
   video.setAttribute('muted', '')
   video.setAttribute('playsinline', '')
+  video.preload = 'auto'
+  video.setAttribute('aria-label', 'SKYP showreel')
   el.appendChild(video)
-  hero.querySelectorAll<HTMLElement>(':scope > *').forEach((c) => (c.style.opacity = '0'))
+  const posterElements = Array.from(hero.querySelectorAll<HTMLElement>(':scope > *'))
+  const hidePoster = () => {
+    video.classList.add('is-playing')
+    posterElements.forEach((c) => (c.style.opacity = '0'))
+  }
+  video.addEventListener('playing', hidePoster, { once: true })
+
+  // Browsers allow muted autoplay; visitors can opt into the original soundtrack.
+  const soundButton = document.createElement('button')
+  soundButton.type = 'button'
+  soundButton.className = 'hero-sound-button'
+  const updateSoundButton = () => {
+    soundButton.textContent = video.muted ? '◖  Sound on' : '◖))  Sound off'
+    soundButton.setAttribute('aria-label', video.muted ? 'Turn showreel sound on' : 'Turn showreel sound off')
+    soundButton.setAttribute('aria-pressed', String(!video.muted))
+  }
+  soundButton.addEventListener('click', () => {
+    video.muted = !video.muted
+    updateSoundButton()
+    video.play().catch(() => {})
+  })
+  updateSoundButton()
+  el.appendChild(soundButton)
   box.querySelectorAll<HTMLElement>(':scope > *:not(.hero_bg_wrap)').forEach((c) => (c.style.opacity = '0'))
   box.querySelectorAll<HTMLElement>('.hero_bg_visual_wrap').forEach((c) => (c.style.opacity = '0'))
   const playBtn = box.querySelector<HTMLElement>('.partner_center_play_btn')
@@ -461,6 +485,7 @@ function initHeroVideo(): Cleanup {
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onScroll)
     el.remove()
+    posterElements.forEach((c) => (c.style.opacity = ''))
   }
 }
 
@@ -936,21 +961,16 @@ function initGalleryPinScroll(): Cleanup {
   }
 
   const measure = () => {
-    if (window.innerWidth <= 991) {
-      maxX = 0
-      resetStyles()
-      return
-    }
     const cs = getComputedStyle(contain)
     const padX = parseFloat(cs.paddingLeft || '0') + parseFloat(cs.paddingRight || '0')
     const innerW = Math.max(1, window.innerWidth - padX)
     maxX = Math.max(0, layout.scrollWidth - innerW)
-    wrap.style.height = `${window.innerHeight + maxX}px`
+    wrap.style.setProperty('height', `${window.innerHeight + maxX}px`, 'important')
     update()
   }
 
   const update = () => {
-    if (window.innerWidth <= 991 || maxX <= 0) {
+    if (maxX <= 0) {
       contain.style.position = ''
       contain.style.top = ''
       contain.style.bottom = ''
@@ -959,17 +979,17 @@ function initGalleryPinScroll(): Cleanup {
     }
     const rect = wrap.getBoundingClientRect()
     if (rect.top > 0) {
-      contain.style.position = 'absolute'
+      contain.style.setProperty('position', 'absolute', 'important')
       contain.style.top = '0px'
       contain.style.bottom = 'auto'
       layout.style.transform = 'translate3d(0px, 0, 0)'
     } else if (rect.top >= -maxX) {
-      contain.style.position = 'fixed'
+      contain.style.setProperty('position', 'fixed', 'important')
       contain.style.top = '0px'
       contain.style.bottom = 'auto'
       layout.style.transform = `translate3d(${rect.top}px, 0, 0)`
     } else {
-      contain.style.position = 'absolute'
+      contain.style.setProperty('position', 'absolute', 'important')
       contain.style.top = 'auto'
       contain.style.bottom = '0px'
       layout.style.transform = `translate3d(${-maxX}px, 0, 0)`

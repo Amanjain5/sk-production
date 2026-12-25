@@ -75,7 +75,11 @@ function ServiceItem({ dataId }: { dataId: string }) {
       </div>
 
       <div className={"clickable_wrap u-cover-absolute"}>
-        <a className={"clickable_link w-inline-block"}></a>
+        <a
+          className={"clickable_link w-inline-block"}
+          href="/contact#contact-form"
+          aria-label={`Contact us about ${title}`}
+        ></a>
       </div>
 
       <div className={"services_item_bg"}>
