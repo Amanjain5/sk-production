@@ -152,7 +152,7 @@ function GalleryPage() {
       <section className="project_hero_wrap u-section">
         <div className="project_hero_contain u-container">
           <div className="project_hero_bg_wrap">
-            <img src={`${CDN}/6a06b338579f41d448bcc23a_project-hero.avif`} loading="lazy" alt="Two mountain bikers riding a forest trail, one performing a wheelie on a dirt path with trees around." sizes="(max-width: 1920px) 100vw, 1920px" srcSet={srcSet(`${CDN}/6a06b338579f41d448bcc23a_project-hero`, 'avif', [500, 800, 1080, 1600, 2000, 2600], 2880)} className="u-cover" />
+            <img src="/gallery/optimized/Copper-lit%20underground%20crowd%20and%20DJ%20booth.png" loading="eager" alt="Copper-lit underground crowd and DJ booth." className="u-cover" />
             <div className="hero_bg_overlay">
               <img src={`${CDN}/6a0196a62884cff5bf3ce82a_Rectangle%2013.png`} loading="lazy" alt="Man in a suit speaking and gesturing with hands in a bright office space." sizes="(max-width: 1920px) 100vw, 1920px" srcSet={`${CDN}/6a0196a62884cff5bf3ce82a_Rectangle%2013-p-500.avif 500w, ${CDN}/6a0196a62884cff5bf3ce82a_Rectangle%2013-p-800.avif 800w, ${CDN}/6a0196a62884cff5bf3ce82a_Rectangle%2013-p-1080.png 1080w, ${CDN}/6a0196a62884cff5bf3ce82a_Rectangle%2013.png 1440w`} className="u-cover" />
             </div>

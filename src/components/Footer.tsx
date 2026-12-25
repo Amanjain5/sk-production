@@ -17,12 +17,16 @@ function Footer() {
           <div className="footer_content_top">
             <div
               data-number="36"
-              className="c-paragraph w-variant-5c484503-e2a0-ac99-680d-56013d859efa w-richtext u-text-trim-on u-line-height-3 u-letter-spacing-tight-1 u-color-faded-80"
+              className="footer_story"
             >
-              <p>
-                Brand films, social media content, always-on production. We
-                produce for outdoor and action brands. Get in touch, we'd be
-                happy to help.
+              <p className="footer_story_lead">
+                Every brand has a story. We give it a frame, a voice, and a feeling.
+              </p>
+              <p className="footer_story_body">
+                From cinematic brand films to everyday social content, we create visual stories that stay with people long after the screen goes dark.
+              </p>
+              <p className="footer_story_close">
+                Let’s create something worth remembering.
               </p>
             </div>
 

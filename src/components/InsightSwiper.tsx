@@ -4,39 +4,43 @@ import type { JSX } from 'react/jsx-runtime'
 import VideoImageLink from './VideoImageLink.tsx'
 
 
+// Google Drive files are listed in the same order as the carousel slides.
+// Each file must be shared with "Anyone with the link" for visitors to play it.
+const DRIVE_VIDEO_IDS = [
+    '1iK0UPyHgYZVTZ0SX6oIUc0ScsCd_UCO7',
+    '1TRS6w4Av5wpECF0cG1x4YR8_sKU9E0-y',
+    '1rv5qoTvVSZeh4nsMhTlMf_ocTZWDdIQp',
+    '1zExsetyLOcALIusPZJujr2G7tmwNjb1D',
+    '1QXI_0V0uv1nIAGtxEHPLkEk7JaEjBzrv',
+    '1YIE_FOFmU9MFrbgZ82J0mxgAunWapu6N',
+] as const;
+
+const driveVideoUrl = (id: string) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+const drivePosterUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w1280`;
+const INSIGHT_TITLES = [
+    'REEBOK INDIA — BRAND CAMPAIGN',
+    'MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM',
+    'NEELAM FORESTERIA — RESORT FILM, PACHMARHI',
+    'KAASHI — FABRIC SENSORY REEL SERIES',
+    'OVA — LIFESTYLE AD CAMPAIGN',
+    'SKYP ORIGINAL — FILM 06',
+] as const;
+
 // Component
 
         function InsightSwiper() {
             return (
                 <div role="list" className="swiper-wrapper w-dyn-items">
-                    <InsightItem
-                        poster="https://drive.google.com/thumbnail?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&sz=w1280"
-                        imageId="38"
-                        title="REEBOK INDIA — BRAND CAMPAIGN"
-                        videoSrc="https://drive.usercontent.google.com/download?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&export=download&confirm=t"
-                    />
-                    <InsightItem
-                        poster="images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg"
-                        imageId="39"
-                        title="MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM"
-                        videoSrc="/assets/video-optimized/madhuri-oil-diwali.mp4"
-                    />
-                    <InsightItem
-                        poster="images/293ec0cb-9ac8-438a-9d35-415dfcc63e84.jpg"
-                        imageId="40"
-                        title="NEELAM FORESTERIA — RESORT FILM, PACHMARHI"
-                    />
-                    <InsightItem
-                        poster="images/0f5bf38e-7e6f-4a81-bb94-30d46a96f7df.jpg"
-                        imageId="41"
-                        title="KAASHI — FABRIC SENSORY REEL SERIES"
-                    />
-                    <InsightItem
-                        poster="images/e017eebb-630d-4573-85f4-b688e25c8601.jpg"
-                        imageId="42"
-                        title="OVA — LIFESTYLE AD CAMPAIGN"
-                        videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4"
-                    />
+                    {DRIVE_VIDEO_IDS.map((id, index) => (
+                        <InsightItem
+                            key={id}
+                            poster={drivePosterUrl(id)}
+                            imageId={String(38 + (index % 5))}
+                            title={INSIGHT_TITLES[index]}
+                            videoSrc={driveVideoUrl(id)}
+                            driveId={id}
+                        />
+                    ))}
                 </div>
             );
         }
@@ -50,14 +54,17 @@ import VideoImageLink from './VideoImageLink.tsx'
             title,
             embedUrl,
             videoSrc,
+            driveId,
         }: {
             poster: string;
             imageId: string;
             title: string;
             embedUrl?: string;
             videoSrc?: string;
+            driveId?: string;
         }) {
             const [isPlaying, setIsPlaying] = React.useState(false);
+            const [useDrivePreview, setUseDrivePreview] = React.useState(false);
 
             return (
                 <div
@@ -70,7 +77,15 @@ import VideoImageLink from './VideoImageLink.tsx'
                         className="insight_visual_wrap"
                         style={{ position: "relative" }}
                     >
-                        {embedUrl ? (
+                        {useDrivePreview && driveId ? (
+                            <iframe
+                                src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1&mute=1`}
+                                title={title}
+                                allow="autoplay; fullscreen"
+                                allowFullScreen
+                                className="u-video insight_drive_preview"
+                            />
+                        ) : embedUrl ? (
                             isPlaying ? (
                                 <div style={{ width: "100%", height: "100%", position: "relative" }}>
                                     <iframe
@@ -165,9 +180,10 @@ import VideoImageLink from './VideoImageLink.tsx'
                                 playsInline
                                 loop
                                 muted
-                                preload="metadata"
+                                preload="auto"
                                 poster={poster}
                                 className="u-video"
+                                onError={() => setUseDrivePreview(true)}
                             >
                             </video>
                         )}

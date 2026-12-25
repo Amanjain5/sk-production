@@ -29,6 +29,9 @@ import PartnerLogoItem from './PartnerLogoItem.tsx'
             { src: "/logos/logo-4.svg", alt: "Chitrakoot" },
             { src: "/logos/logo-7.svg", alt: "Mark" },
             { src: "/logos/logo-1.svg", alt: "Salasar Triumph" },
+            { src: "/logos/H-and-M.png", alt: "H&M" },
+            { src: "/logos/Red-Bull.png", alt: "Red Bull" },
+            { src: "/logos/Reebok.png", alt: "Reebok" },
         ];
 
         // Seamless continuous infinite marquee

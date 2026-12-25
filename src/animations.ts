@@ -382,9 +382,10 @@ const HERO_VIDEO_SRC = '/assets/REEBOK%20SHOWREEL_1%20(1).mp4'
 
 function initHeroVideo(): Cleanup {
   const hero = document.querySelector<HTMLElement>('.hero_visual_target')
+  const heroSection = hero?.closest<HTMLElement>('.hero_wrap')
   const box = document.querySelector<HTMLElement>('.partner_center_visual')
   const trigger = document.querySelector<HTMLElement>('.partner_wrap')
-  if (!hero || !box || !trigger) return () => {}
+  if (!hero || !heroSection || !box || !trigger) return () => {}
 
   // Visual element: video with the existing hero image as poster/fallback
   const el = document.createElement('div')
@@ -415,11 +416,12 @@ function initHeroVideo(): Cleanup {
   }
   soundButton.addEventListener('click', () => {
     video.muted = !video.muted
+    video.volume = 1
     updateSoundButton()
     video.play().catch(() => {})
   })
   updateSoundButton()
-  el.appendChild(soundButton)
+  heroSection.appendChild(soundButton)
   box.querySelectorAll<HTMLElement>(':scope > *:not(.hero_bg_wrap)').forEach((c) => (c.style.opacity = '0'))
   box.querySelectorAll<HTMLElement>('.hero_bg_visual_wrap').forEach((c) => (c.style.opacity = '0'))
   const playBtn = box.querySelector<HTMLElement>('.partner_center_play_btn')
@@ -435,6 +437,8 @@ function initHeroVideo(): Cleanup {
     const first = el.getBoundingClientRect()
     const firstRadius = getComputedStyle(el).borderRadius
     ;(toBox ? box : hero).appendChild(el)
+    ;(toBox ? box : heroSection).appendChild(soundButton)
+    soundButton.classList.toggle('is-in-box', toBox)
     el.classList.toggle('is-in-box', toBox)
     const last = el.getBoundingClientRect()
     anim?.cancel()
@@ -485,6 +489,7 @@ function initHeroVideo(): Cleanup {
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onScroll)
     el.remove()
+    soundButton.remove()
     posterElements.forEach((c) => (c.style.opacity = ''))
   }
 }
@@ -601,7 +606,7 @@ function initInsightCarousel(): Cleanup {
       if (v && (v.getAttribute('src') || v.querySelector('source'))) {
         v.muted = true
         v.loop = true
-        if (inView) v.play().catch(() => {})
+        if (inView && i === index) v.play().catch(() => {})
         else v.pause()
       }
       const iframe = s.querySelector('iframe')
