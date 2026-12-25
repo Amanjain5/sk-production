@@ -13,7 +13,7 @@ import VideoImageLink from './VideoImageLink.tsx'
                         poster="https://drive.google.com/thumbnail?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&sz=w1280"
                         imageId="38"
                         title="REEBOK INDIA — BRAND CAMPAIGN"
-                        embedUrl="https://drive.google.com/file/d/1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ/preview?autoplay=1"
+                        videoSrc="https://drive.usercontent.google.com/download?id=1BK2XeNOnmUATCwU3xuevVuOVKijlrYLZ&export=download&confirm=t"
                     />
                     <InsightItem
                         poster="images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg"
@@ -167,7 +167,7 @@ import VideoImageLink from './VideoImageLink.tsx'
                                 loop
                                 muted
                                 preload={videoSrc ? "auto" : "metadata"}
-                                poster={videoSrc ? undefined : poster}
+                                poster={poster}
                                 className="u-video"
                             >
                             </video>
