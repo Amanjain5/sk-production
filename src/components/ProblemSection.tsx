@@ -9,6 +9,25 @@ import Tag from './Tag.tsx'
 import VideoImageLink from './VideoImageLink.tsx'
 import FeatureHeading from './FeatureHeading.tsx'
 
+// Replace each URL with a direct .mp4 video link (or a file path in /public).
+// The order is left to right across the five phone reels.
+const REEL_VIDEO_LINKS = [
+    '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM%20(1).mp4', // Reel 1
+    '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4', // Reel 2
+    '/assets/video-optimized/IMG_8717.mp4', // Reel 3 (center)
+    '/assets/video-optimized/IMG_8721.mp4', // Reel 4
+    '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM.mp4', // Reel 5
+] as const;
+
+// Instagram page links open the matching reel; they cannot be used as <video src>.
+const REEL_INSTAGRAM_LINKS = [
+    'https://www.instagram.com/reel/DdtU948I_oV/?evlk=MW83bmRoNjJ3ODhw', // Eurasia
+    'https://www.instagram.com/reel/DfM4xN1NGC6/?jplx=MTh5OTJtYmE3ZWMzOA==', // Ova
+    'https://www.instagram.com/reel/DU46X2AkunK/?lqvp=cDFud2RvdDRvcTZx', // Yukti
+    'https://www.instagram.com/reel/DaDdnywP21x/?gwpx=MnNlbHV0YWk3cGU3', // After Fly
+    'https://www.instagram.com/reel/Dd81vTcC7R9/?avpt=MXJwaTcwYWlhMmw0NA==', // Shubham One Collection
+] as const;
+
 
 // Component
 
@@ -44,14 +63,18 @@ function ProblemSection() {
 
                         <div className="problem_phone_list_wrap">
                             <ProblemPhoneItem
-                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM%20(1).mp4"
+                                videoSrc={REEL_VIDEO_LINKS[0]}
+                                reelLink={REEL_INSTAGRAM_LINKS[0]}
+                                reelName="Eurasia"
                                 poster=""
                                 videoClassName="u-video problem_phone_video-1"
                                 imageId="29"
                             />
 
                             <ProblemPhoneItem
-                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4"
+                                videoSrc={REEL_VIDEO_LINKS[1]}
+                                reelLink={REEL_INSTAGRAM_LINKS[1]}
+                                reelName="Ova"
                                 poster=""
                                 videoClassName="u-video problem_phone_video-1"
                                 imageId="29"
@@ -63,7 +86,7 @@ function ProblemSection() {
                                     style={{ position: "relative" }}
                                 >
                                     <video
-                                        src="/assets/video-optimized/IMG_8717.mp4"
+                                        src={REEL_VIDEO_LINKS[2]}
                                         playsInline
                                         loop
                                         muted
@@ -75,20 +98,26 @@ function ProblemSection() {
 
                                     <VideoImageLink imageId="30" />
 
+                                    <ReelLink href={REEL_INSTAGRAM_LINKS[2]} name="Yukti" />
+
                                     <div className="problem_phone_video-3">
                                     </div>
                                 </div>
                             </div>
 
                             <ProblemPhoneItem
-                                videoSrc="/assets/video-optimized/IMG_8721.mp4"
+                                videoSrc={REEL_VIDEO_LINKS[3]}
+                                reelLink={REEL_INSTAGRAM_LINKS[3]}
+                                reelName="After Fly"
                                 poster="images/d0066876-a832-4769-a9af-e88d8039cbe7.jpg"
                                 videoClassName="u-video problem_phone_video-2"
                                 imageId="31"
                             />
 
                             <ProblemPhoneItem
-                                videoSrc="/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM.mp4"
+                                videoSrc={REEL_VIDEO_LINKS[4]}
+                                reelLink={REEL_INSTAGRAM_LINKS[4]}
+                                reelName="Shubham One Collection"
                                 poster=""
                                 videoClassName="u-video problem_phone_video-2"
                                 imageId="31"
@@ -126,11 +155,15 @@ function ProblemSection() {
 
 function ProblemPhoneItem({
     videoSrc,
+    reelLink,
+    reelName,
     poster,
     videoClassName,
     imageId
 }: {
     videoSrc: string;
+    reelLink: string;
+    reelName: string;
     poster?: string;
     videoClassName: string;
     imageId: string;
@@ -150,7 +183,22 @@ function ProblemPhoneItem({
             </video>
 
             <VideoImageLink imageId={imageId} />
+            <ReelLink href={reelLink} name={reelName} />
         </div>
+    );
+}
+
+function ReelLink({ href, name }: { href: string; name: string }) {
+    return (
+        <a
+            className="problem_reel_link"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch ${name} reel on Instagram`}
+        >
+            <span>View reel ↗</span>
+        </a>
     );
 }
 

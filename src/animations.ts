@@ -492,13 +492,6 @@ function initHeroVideo(): Cleanup {
 /* ---------- Clients slider: 8s autoplay with progress line ---------- */
 const VID = 'https://cdn.jsdelivr.net/gh/INSYNC-Development/asset@main/snacked-studios/videos/'
 const CLIENT_VIDEOS = ['1206780227', '1206780311', '1206780178', '1206780272', '1206780191', '1206780253'].map((id) => `${VID}vimeo-${id}.mp4`)
-const PROBLEM_VIDEOS = [
-  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM%20(1).mp4',
-  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.11%20PM.mp4',
-  '/assets/video-optimized/IMG_8717.mp4',
-  '/assets/video-optimized/IMG_8721.mp4',
-  '/assets/WhatsApp%20Video%202026-11-26%20at%208.47.14%20PM.mp4',
-]
 
 function setVideoSrc(v: HTMLVideoElement, src: string) {
   if (v.dataset.srcSet) return
@@ -676,12 +669,8 @@ function initSectionVideos(): Cleanup {
   const io = new IntersectionObserver(
     (entries) => {
       const visible = entries.some((e) => e.isIntersecting)
-      videos.forEach((v, i) => {
+      videos.forEach((v) => {
         if (visible) {
-          if (PROBLEM_VIDEOS[i]) {
-            setVideoSrc(v, PROBLEM_VIDEOS[i])
-            v.loop = true
-          }
           v.play().catch(() => {})
         } else {
           v.pause()

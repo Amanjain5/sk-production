@@ -56,7 +56,7 @@ export default function ContactPage() {
       const id = window.setTimeout(() => {
         const el = document.getElementById('contact-form') || document.getElementById('wf-form-Contact-Form')
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
           const firstInput = el.querySelector<HTMLElement>('input, textarea')
           firstInput?.focus({ preventScroll: true })
         }
