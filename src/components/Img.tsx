@@ -256,88 +256,88 @@ export const Img = ({ id }) => {
         );
     case "45":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Cinematic Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/portrait-bw-1.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Cinematic Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/portrait-bw-1.webp"}></img>
         );
     case "46":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/gallery/optimized/02496-1536.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/gallery/optimized/02496-1536.webp"}></img>
         );
     case "47":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 50%" }} src={"/newgalleryimages/optimized/02496-00873.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 50%" }} src={"/newgalleryimages/optimized/02496-00873.webp"}></img>
         );
     case "48":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH00353.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH00353.webp"}></img>
         );
     case "49":
     case "50":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00628.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00628.webp"}></img>
         );
     case "51":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/gallery/optimized/GTH00384.JPG"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/gallery/optimized/GTH00384.webp"}></img>
         );
     case "52":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/1.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/1.webp"}></img>
         );
     case "53":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH06612.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH06612.webp"}></img>
         );
     case "54":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH00514.JPG"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH00514.webp"}></img>
         );
     case "55":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00897.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00897.webp"}></img>
         );
     case "56":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00523.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/newgalleryimages/optimized/02496-00523.webp"}></img>
         );
     case "57":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/gallery/optimized/GTH08008-Edit.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 25%" }} src={"/gallery/optimized/GTH08008-Edit.webp"}></img>
         );
     case "58":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 0%" }} src={"/newgalleryimages/optimized/02496-01051.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 0%" }} src={"/newgalleryimages/optimized/02496-01051.webp"}></img>
         );
     case "59":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/newgalleryimages/optimized/DSC02666.JPG"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 30%" }} src={"/newgalleryimages/optimized/DSC02666.webp"}></img>
         );
     case "60":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH08081.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH08081.webp"}></img>
         );
     case "61":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Cinematic Frame"} className={"u-cover"} style={{ objectPosition: "50% 15%" }} src={"/gallery/optimized/02496-1.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Cinematic Frame"} className={"u-cover"} style={{ objectPosition: "50% 15%" }} src={"/gallery/optimized/02496-1.webp"}></img>
         );
     case "62":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/02496-09504.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/02496-09504.webp"}></img>
         );
     case "63":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 12%" }} src={"/gallery/optimized/02496-00320.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 12%" }} src={"/gallery/optimized/02496-00320.webp"}></img>
         );
     case "64":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/DSC02661.JPG"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/DSC02661.webp"}></img>
         );
     case "65":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/02496-00506.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Production Frame"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/newgalleryimages/optimized/02496-00506.webp"}></img>
         );
     case "66":
         return (
-            <img loading={"eager"} decoding={"async"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH09735.jpg"}></img>
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Hero Portrait"} className={"u-cover"} style={{ objectPosition: "50% 20%" }} src={"/gallery/optimized/GTH09735.webp"}></img>
         );
     case "67":
         return (

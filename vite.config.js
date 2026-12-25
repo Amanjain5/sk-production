@@ -18,24 +18,19 @@ export default defineConfig(({ mode }) => {
     ],
     base: '/',
     build: {
-      minify: false,
-      cssMinify: false,
+      minify: 'esbuild',
+      cssMinify: true,
       sourcemap: false,
       target: 'esnext',
       rollupOptions: {
-        treeshake: false,
-        output: {
-          manualChunks: undefined,
-          inlineDynamicImports: true,
-        },
+        treeshake: true,
       },
-      reportCompressedSize: false,
-      chunkSizeWarningLimit: 10000,
+      reportCompressedSize: true,
+      chunkSizeWarningLimit: 1000,
       assetsDir: '',
     },
     esbuild: {
       target: 'esnext',
-      minify: false,
     },
     optimizeDeps: {
       force: true,

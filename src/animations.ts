@@ -161,17 +161,22 @@ function initTextScroll(): Cleanup {
   const els = Array.from(new Set(Array.from(document.querySelectorAll<HTMLElement>(selectors.join(','))))).filter(
     (el) => !el.closest('.hero_wrap') && !el.closest('.clients_wrap, .testimonial_wrap, .services_item'),
   )
-  const items = els.map((el) => ({ el, words: splitWords(el) }))
+  const items = els.map((el) => ({ el, words: splitWords(el), lastP: -1 }))
   let raf = 0
   const update = () => {
     raf = 0
     const vh = window.innerHeight
-    items.forEach(({ el, words }) => {
-      const r = el.getBoundingClientRect()
+    // Batch all layout reads before any style writes to avoid forced synchronous reflows.
+    const rects = items.map(({ el }) => el.getBoundingClientRect())
+    items.forEach((item, idx) => {
+      const r = rects[idx]
       // start: top hits 90% of viewport; end: element center hits 40%
       const start = r.top - vh * 0.9
       const end = r.top + r.height / 2 - vh * 0.4
       const p = clamp(start >= 0 ? 0 : -start / Math.max(1, -start + end))
+      if (Math.abs(p - item.lastP) < 0.001) return
+      item.lastP = p
+      const { words } = item
       const n = words.length
       const stagger = 0.09
       const total = 1 + stagger * (n - 1)
@@ -441,7 +446,18 @@ function initHeroVideo(): Cleanup {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
   check()
+  const heroVideoIo = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) video.play().catch(() => {})
+      else video.pause()
+    },
+    { rootMargin: '250px 0px' },
+  )
+  heroVideoIo.observe(hero)
+  heroVideoIo.observe(trigger)
+
   return () => {
+    heroVideoIo.disconnect()
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onScroll)
     el.remove()
@@ -553,11 +569,29 @@ function initClientsSlider(): Cleanup {
 /* ---------- Insights carousel: centered active slide, looped arrows ---------- */
 function initInsightCarousel(): Cleanup {
   const slider = document.querySelector<HTMLElement>('.insight_slider')
+  const wrap = slider?.closest<HTMLElement>('.insight_wrap')
   const track = slider?.querySelector<HTMLElement>('.swiper-wrapper')
   if (!slider || !track) return () => {}
   const slides = Array.from(track.querySelectorAll<HTMLElement>('.insight_item'))
   const [prevBtn, nextBtn] = Array.from(document.querySelectorAll<HTMLElement>('.insight_nav_wrap .button_arrow_wrap'))
   let index = Math.min(1, slides.length - 1)
+  let inView = false
+  const syncVideos = () => {
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === index)
+      const v = s.querySelector('video')
+      if (v && (v.getAttribute('src') || v.querySelector('source'))) {
+        v.muted = true
+        v.loop = true
+        if (inView) v.play().catch(() => {})
+        else v.pause()
+      }
+      const iframe = s.querySelector('iframe')
+      if (iframe?.contentWindow) {
+        iframe.contentWindow.postMessage(JSON.stringify({ method: inView && i === index ? 'play' : 'pause' }), '*')
+      }
+    })
+  }
   const apply = (animate: boolean) => {
     const sr = slider.getBoundingClientRect()
     const prev = track.style.transform
@@ -569,20 +603,16 @@ function initInsightCarousel(): Cleanup {
     void track.offsetWidth
     track.style.transition = animate ? `transform 0.8s ${EASE_RELAXED}` : 'none'
     track.style.transform = `translate3d(${x}px,0,0)`
-    slides.forEach((s, i) => {
-      s.classList.toggle('is-active', i === index)
-      const v = s.querySelector('video')
-      if (v && (v.getAttribute('src') || v.querySelector('source'))) {
-        v.muted = true
-        v.loop = true
-        v.play().catch(() => {})
-      }
-      const iframe = s.querySelector('iframe')
-      if (iframe?.contentWindow) {
-        iframe.contentWindow.postMessage(JSON.stringify({ method: i === index ? 'play' : 'pause' }), '*')
-      }
-    })
+    syncVideos()
   }
+  const insightIo = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((e) => e.isIntersecting)
+      syncVideos()
+    },
+    { rootMargin: '600px 0px' },
+  )
+  insightIo.observe(wrap ?? slider)
   const go = (d: number) => { index = (index + d + slides.length) % slides.length; apply(true) }
   const onPrev = () => go(-1)
   const onNext = () => go(1)
@@ -602,6 +632,7 @@ function initInsightCarousel(): Cleanup {
   window.addEventListener('resize', onResize)
   apply(false)
   return () => {
+    insightIo.disconnect()
     prevBtn?.removeEventListener('click', onPrev)
     nextBtn?.removeEventListener('click', onNext)
     slides.forEach((s, i) => s.removeEventListener('click', clickSlide[i]))
@@ -611,16 +642,31 @@ function initInsightCarousel(): Cleanup {
   }
 }
 
-/* ---------- Problem phone + service background videos ---------- */
+/* ---------- Problem phone + service background videos (viewport decoder pool) ---------- */
 function initSectionVideos(): Cleanup {
-  document.querySelectorAll<HTMLVideoElement>('.problem_wrap video').forEach((v, i) => {
-    if (PROBLEM_VIDEOS[i]) {
-      setVideoSrc(v, PROBLEM_VIDEOS[i])
-      v.loop = true
-      v.play().catch(() => {})
-    }
-  })
-  return () => {}
+  const section = document.querySelector<HTMLElement>('.problem_wrap')
+  if (!section) return () => {}
+  const videos = Array.from(section.querySelectorAll<HTMLVideoElement>('video'))
+  if (!videos.length) return () => {}
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.some((e) => e.isIntersecting)
+      videos.forEach((v, i) => {
+        if (visible) {
+          if (PROBLEM_VIDEOS[i]) {
+            setVideoSrc(v, PROBLEM_VIDEOS[i])
+            v.loop = true
+          }
+          v.play().catch(() => {})
+        } else {
+          v.pause()
+        }
+      })
+    },
+    { rootMargin: '600px 0px' },
+  )
+  io.observe(section)
+  return () => io.disconnect()
 }
 
 /* ---------- Corner stroke grows on hover ---------- */

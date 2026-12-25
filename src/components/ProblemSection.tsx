@@ -65,7 +65,6 @@ function ProblemSection() {
                                     <video
                                         src="/assets/video-optimized/IMG_8717.mp4"
                                         playsInline
-                                        autoPlay
                                         loop
                                         muted
                                         preload="metadata"

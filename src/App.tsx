@@ -8,16 +8,13 @@ import CookiebotDialog from "./components/CookiebotDialog.tsx";
 import DesktopNavigation from "./components/DesktopNavigation.tsx";
 import Footer from "./components/Footer.tsx";
 import HomePage from "./components/HomePage.tsx";
-import AboutPage from "./components/AboutPage.tsx";
-import GalleryPage from "./components/GalleryPage.tsx";
-import ContactPage from "./components/ContactPage.tsx";
 import SiteFooter from "./components/SiteFooter.tsx";
 
 import Preloader from "./components/Preloader.tsx";
 import FloatingWhatsApp from "./components/FloatingWhatsApp.tsx";
 import { initAnimations, playHeroIntro } from "./animations.ts";
 import "./animations.css";
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -26,6 +23,15 @@ import {
   Navigate,
 } from "react-router-dom";
 
+const AboutPage = lazy(() => import("./components/AboutPage.tsx"));
+const GalleryPage = lazy(() => import("./components/GalleryPage.tsx"));
+const ContactPage = lazy(() => import("./components/ContactPage.tsx"));
+
+function RouteEffects({ pathname, onMount }: { pathname: string; onMount: () => () => void }) {
+  useEffect(() => onMount(), [pathname, onMount]);
+  return null;
+}
+
 function AppContent() {
   const location = useLocation();
   const firstRoute = React.useRef(true);
@@ -33,15 +39,15 @@ function AppContent() {
     location.pathname.startsWith("/projects") ||
     location.pathname.startsWith("/gallery");
   const isContact = location.pathname.startsWith("/contact");
-  useEffect(() => {
-    if (!location.hash) {
+  const handleRouteMount = useCallback(() => {
+    if (!window.location.hash) {
       window.scrollTo(0, 0);
     }
     const cleanup = initAnimations();
     if (!firstRoute.current) playHeroIntro();
     firstRoute.current = false;
     return cleanup;
-  }, [location.pathname]);
+  }, []);
   const handleReveal = useCallback(() => playHeroIntro(), []);
 
   return (
@@ -96,15 +102,18 @@ function AppContent() {
             <div className={"nav_dropdown_backdrop"}></div>
             <div className={"nav_menu_backdrop sf-hidden"}></div>
           </div>
-          {isContact ? (
-            <ContactPage />
-          ) : location.pathname.startsWith("/about") ? (
-            <AboutPage />
-          ) : isGallery ? (
-            <GalleryPage />
-          ) : (
-            <HomePage />
-          )}
+          <Suspense fallback={null}>
+            {isContact ? (
+              <ContactPage />
+            ) : location.pathname.startsWith("/about") ? (
+              <AboutPage />
+            ) : isGallery ? (
+              <GalleryPage />
+            ) : (
+              <HomePage />
+            )}
+            <RouteEffects pathname={location.pathname} onMount={handleRouteMount} />
+          </Suspense>
 
           <SiteFooter />
         </div>

@@ -162,11 +162,10 @@ import VideoImageLink from './VideoImageLink.tsx'
                         ) : (
                             <video
                                 src={videoSrc}
-                                autoPlay={Boolean(videoSrc)}
                                 playsInline
                                 loop
                                 muted
-                                preload={videoSrc ? "auto" : "metadata"}
+                                preload="metadata"
                                 poster={poster}
                                 className="u-video"
                             >
