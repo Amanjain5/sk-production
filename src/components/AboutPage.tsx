@@ -263,12 +263,12 @@ function FoundersSection() {
 const team = [
   {
     name: 'Sumit',
-    role: 'SKYP Studio',
+    role: 'Studio Team',
     src: '/employe/optimized/member-1.jpg',
   },
   {
     name: 'Kartik',
-    role: 'SKYP Studio',
+    role: 'Studio Team',
     src: '/employe/optimized/member-2.jpg',
   },
 ]
