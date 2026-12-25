@@ -164,6 +164,8 @@ const FOUNDERS = [
     src: '/About%20images/optimized/founder-1.jpg',
     alt: 'SKYP Co-Founder portrait in monochrome studio lighting',
     objectPosition: '62% center',
+    instagram: 'https://www.instagram.com/vadera_purab?evlk=OG91am5sMHdoZDVs&utm_source=qr',
+    instagramHandle: 'vadera_purab',
   },
   {
     index: '02',
@@ -173,6 +175,8 @@ const FOUNDERS = [
     src: '/About%20images/optimized/founder-2.jpg',
     alt: 'SKYP Co-Founder golden-hour outdoor portrait',
     objectPosition: 'center 22%',
+    instagram: 'https://www.instagram.com/officialtush?fqnt=MTY0a3VkNnYwNmloMw==',
+    instagramHandle: 'officialtush',
   },
   {
     index: '03',
@@ -182,6 +186,8 @@ const FOUNDERS = [
     src: '/About%20images/optimized/founder-3.jpg',
     alt: 'SKYP Co-Founder studio portrait',
     objectPosition: 'center 15%',
+    instagram: 'https://www.instagram.com/yug_.j?avpt=MWM3bTd1b3o5ZzhuZA==',
+    instagramHandle: 'yug_.j',
   },
 ]
 
@@ -205,10 +211,14 @@ function FoundersSection() {
 
         <div className="founders_showcase_grid">
           {FOUNDERS.map((founder) => (
-            <div
+            <a
               key={founder.index}
               data-stroke="corner-hover"
               className="founders_card"
+              href={founder.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${founder.instagramHandle} on Instagram`}
             >
               <div className="founders_card_frame">
                 <div className="founders_card_media">
@@ -235,14 +245,14 @@ function FoundersSection() {
                     </span>
                   </div>
                   <span className="founders_card_studio u-secondary-family">
-                    {founder.studio}
+                    Instagram ↗
                   </span>
                 </div>
                 <div className="founders_card_corners">
                   <Corners />
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

@@ -243,7 +243,13 @@
 .founders_card {
   position: relative;
   z-index: 1;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.founders_card:focus-visible { outline: 2px solid var(--swatch--brand-400, #fb7634); outline-offset: 4px; }
 
 .founders_card_frame {
   position: relative;
