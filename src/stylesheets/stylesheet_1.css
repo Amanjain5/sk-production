@@ -3168,6 +3168,10 @@ img {
   height: calc(50% - 5px);
   display: flex;
 }
+.galllery_horizontal.is-single > .galllery_item {
+  width: 100%;
+  aspect-ratio: auto;
+}
 .galllery_item.is-1 {
   aspect-ratio: 398 / 498;
   height: 100%;

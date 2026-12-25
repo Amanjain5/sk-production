@@ -19,8 +19,6 @@ import GalleryItem from './GalleryItem.tsx'
                                 horizontalVariant="is-v-1"
                                 firstVariant="1"
                                 firstImgId="45"
-                                secondVariant="2"
-                                secondImgId="46"
                                 bottomVariant="3"
                                 bottomImgId="47"
                             />
@@ -141,8 +139,8 @@ import GalleryItem from './GalleryItem.tsx'
                 horizontalVariant?: string;
                 firstVariant: string;
                 firstImgId: string;
-                secondVariant: string;
-                secondImgId: string;
+                secondVariant?: string;
+                secondImgId?: string;
                 bottomVariant: string;
                 bottomImgId: string;
             };
@@ -179,18 +177,20 @@ import GalleryItem from './GalleryItem.tsx'
                     <div
                         className={
                             props.horizontalVariant
-                                ? `galllery_horizontal ${props.horizontalVariant}`
-                                : "galllery_horizontal"
+                                ? `galllery_horizontal ${props.horizontalVariant}${props.secondImgId ? "" : " is-single"}`
+                                : `galllery_horizontal${props.secondImgId ? "" : " is-single"}`
                         }
                     >
                         <GalleryItem
                             variant={props.firstVariant}
                             imgId={props.firstImgId}
                         />
-                        <GalleryItem
-                            variant={props.secondVariant}
-                            imgId={props.secondImgId}
-                        />
+                        {props.secondVariant && props.secondImgId && (
+                            <GalleryItem
+                                variant={props.secondVariant}
+                                imgId={props.secondImgId}
+                            />
+                        )}
                     </div>
                     <GalleryImage
                         variant={props.bottomVariant}
