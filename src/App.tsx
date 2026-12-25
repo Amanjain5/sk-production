@@ -6,6 +6,7 @@ import DecorativeDiv from "./components/DecorativeDiv.tsx";
 import CookieIframe from "./components/CookieIframe.tsx";
 import CookiebotDialog from "./components/CookiebotDialog.tsx";
 import DesktopNavigation from "./components/DesktopNavigation.tsx";
+import MobileNavigation from "./components/MobileNavigation.tsx";
 import Footer from "./components/Footer.tsx";
 import HomePage from "./components/HomePage.tsx";
 import SiteFooter from "./components/SiteFooter.tsx";
@@ -97,8 +98,20 @@ function AppContent() {
             </div>
             <div
               role={"banner"}
-              className={"nav_mobile_wrap w-nav sf-hidden"}
-            ></div>
+              className={"nav_mobile_wrap w-nav"}
+            >
+              <MobileNavigation
+                activePage={
+                  isContact
+                    ? "Contact"
+                    : location.pathname.startsWith("/about")
+                      ? "About SKYP"
+                      : isGallery
+                        ? "Gallery"
+                        : "Home"
+                }
+              />
+            </div>
             <div className={"nav_dropdown_backdrop"}></div>
             <div className={"nav_menu_backdrop sf-hidden"}></div>
           </div>
