@@ -46,6 +46,7 @@ html.is-loading, html.is-loading body { overflow: hidden !important; }
 [data-odometer-part='static'] { display: inline-block; line-height: 1; }
 
 /* Travelling hero video */
+.hero_wrap.u-section, .partner_center_visual { background-color: #050505; }
 .hero-travel { position: absolute; inset: 0; overflow: hidden; border-radius: 0; will-change: transform; }
 .hero-travel.is-in-box { border-radius: 0.3125rem; z-index: 2; }
 .hero-travel video { width: 100%; height: 100%; object-fit: cover; display: block; }

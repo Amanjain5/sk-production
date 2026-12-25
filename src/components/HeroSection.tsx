@@ -23,7 +23,6 @@ import MainButton from './MainButton.tsx'
                     </div>
                     <div className={"hero_contain u-container"}>
                         <div className={"hero_visual_target"}>
-                            <Img id="2" />
                         </div>
                         <div className={"hero_layout"}>
                             <div className={"hero_content_wrap"}>

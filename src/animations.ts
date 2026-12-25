@@ -387,23 +387,20 @@ function initHeroVideo(): Cleanup {
   const trigger = document.querySelector<HTMLElement>('.partner_wrap')
   if (!hero || !heroSection || !box || !trigger) return () => {}
 
-  // Visual element: video with the existing hero image as poster/fallback
+  // One video travels between the hero and partner section.
   const el = document.createElement('div')
   el.className = 'hero-travel'
-  const poster = hero.querySelector('img')?.getAttribute('src') ?? ''
   const video = document.createElement('video')
-  Object.assign(video, { src: HERO_VIDEO_SRC, muted: true, loop: true, autoplay: true, playsInline: true, poster })
+  Object.assign(video, { src: HERO_VIDEO_SRC, muted: true, loop: true, autoplay: true, playsInline: true })
   video.setAttribute('muted', '')
   video.setAttribute('playsinline', '')
   video.preload = 'auto'
   video.setAttribute('aria-label', 'SKYP showreel')
   el.appendChild(video)
-  const posterElements = Array.from(hero.querySelectorAll<HTMLElement>(':scope > *'))
-  const hidePoster = () => {
+  const showVideo = () => {
     video.classList.add('is-playing')
-    posterElements.forEach((c) => (c.style.opacity = '0'))
   }
-  video.addEventListener('playing', hidePoster, { once: true })
+  video.addEventListener('playing', showVideo, { once: true })
 
   // Browsers allow muted autoplay; visitors can opt into the original soundtrack.
   const soundButton = document.createElement('button')
@@ -422,8 +419,6 @@ function initHeroVideo(): Cleanup {
   })
   updateSoundButton()
   heroSection.appendChild(soundButton)
-  box.querySelectorAll<HTMLElement>(':scope > *:not(.hero_bg_wrap)').forEach((c) => (c.style.opacity = '0'))
-  box.querySelectorAll<HTMLElement>('.hero_bg_visual_wrap').forEach((c) => (c.style.opacity = '0'))
   const playBtn = box.querySelector<HTMLElement>('.partner_center_play_btn')
   if (playBtn) { playBtn.style.opacity = '0'; playBtn.style.zIndex = '3'; playBtn.style.transition = 'opacity 0.3s ease' }
   hero.appendChild(el)
@@ -490,7 +485,6 @@ function initHeroVideo(): Cleanup {
     window.removeEventListener('resize', onScroll)
     el.remove()
     soundButton.remove()
-    posterElements.forEach((c) => (c.style.opacity = ''))
   }
 }
 
