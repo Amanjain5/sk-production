@@ -7,16 +7,19 @@ import VideoImageLink from './VideoImageLink.tsx'
 // Google Drive files are listed in the same order as the carousel slides.
 // Each file must be shared with "Anyone with the link" for visitors to play it.
 const DRIVE_VIDEO_IDS = [
-    '1iK0UPyHgYZVTZ0SX6oIUc0ScsCd_UCO7',
     '1TRS6w4Av5wpECF0cG1x4YR8_sKU9E0-y',
+    '1iK0UPyHgYZVTZ0SX6oIUc0ScsCd_UCO7',
     '1rv5qoTvVSZeh4nsMhTlMf_ocTZWDdIQp',
     '1zExsetyLOcALIusPZJujr2G7tmwNjb1D',
     '1QXI_0V0uv1nIAGtxEHPLkEk7JaEjBzrv',
     '1YIE_FOFmU9MFrbgZ82J0mxgAunWapu6N',
 ] as const;
 
-const driveVideoUrl = (id: string) => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 const drivePosterUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w1280`;
+const CUSTOM_POSTERS: Partial<Record<(typeof DRIVE_VIDEO_IDS)[number], string>> = {
+    '1iK0UPyHgYZVTZ0SX6oIUc0ScsCd_UCO7': '/images/insight-madhuri.jpg',
+    '1rv5qoTvVSZeh4nsMhTlMf_ocTZWDdIQp': '/images/insight-slide3.jpg',
+};
 const INSIGHT_TITLES = [
     'REEBOK INDIA — BRAND CAMPAIGN',
     'MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM',
@@ -34,10 +37,9 @@ const INSIGHT_TITLES = [
                     {DRIVE_VIDEO_IDS.map((id, index) => (
                         <InsightItem
                             key={id}
-                            poster={drivePosterUrl(id)}
+                            poster={CUSTOM_POSTERS[id] ?? drivePosterUrl(id)}
                             imageId={String(38 + (index % 5))}
                             title={INSIGHT_TITLES[index]}
-                            videoSrc={driveVideoUrl(id)}
                             driveId={id}
                         />
                     ))}
@@ -53,21 +55,34 @@ const INSIGHT_TITLES = [
             imageId,
             title,
             embedUrl,
-            videoSrc,
             driveId,
         }: {
             poster: string;
             imageId: string;
             title: string;
             embedUrl?: string;
-            videoSrc?: string;
             driveId?: string;
         }) {
             const [isPlaying, setIsPlaying] = React.useState(false);
-            const [useDrivePreview, setUseDrivePreview] = React.useState(false);
+            const itemRef = React.useRef<HTMLDivElement>(null);
+
+            const activeEmbed = embedUrl || (driveId ? `https://drive.google.com/file/d/${driveId}/preview?autoplay=1` : undefined);
+
+            React.useEffect(() => {
+                const el = itemRef.current;
+                if (!el || !isPlaying) return;
+                const observer = new MutationObserver(() => {
+                    if (!el.classList.contains('is-active')) {
+                        setIsPlaying(false);
+                    }
+                });
+                observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+                return () => observer.disconnect();
+            }, [isPlaying]);
 
             return (
                 <div
+                    ref={itemRef}
                     data-stroke="corner-hover"
                     role="listitem"
                     className="insight_item w-dyn-item"
@@ -77,84 +92,66 @@ const INSIGHT_TITLES = [
                         className="insight_visual_wrap"
                         style={{ position: "relative" }}
                     >
-                        {useDrivePreview && driveId ? (
-                            <iframe
-                                src={`https://drive.google.com/file/d/${driveId}/preview?autoplay=1&mute=1`}
-                                title={title}
-                                allow="autoplay; fullscreen"
-                                allowFullScreen
-                                className="u-video insight_drive_preview"
-                            />
-                        ) : embedUrl ? (
-                            isPlaying ? (
-                                <div style={{ width: "100%", height: "100%", position: "relative" }}>
-                                    <iframe
-                                        src={embedUrl}
-                                        width="100%"
-                                        height="100%"
-                                        allow="autoplay; fullscreen"
-                                        allowFullScreen
-                                        className="border-0"
-                                        style={{
-                                            position: "absolute",
-                                            top: 0,
-                                            left: 0,
-                                            width: "100%",
-                                            height: "100%",
-                                            border: "none",
-                                        }}
-                                        title={title}
-                                    />
-                                </div>
-                            ) : (
-                                <button
-                                    type="button"
-                                    aria-label={`Play ${title}`}
-                                    onClick={(e) => {
-                                        const item = e.currentTarget.closest('.insight_item');
-                                        if (!item || item.classList.contains('is-active')) {
-                                            setIsPlaying(true);
-                                        }
-                                    }}
+                        {activeEmbed && isPlaying ? (
+                            <div style={{ width: "100%", height: "100%", position: "relative" }}>
+                                <iframe
+                                    src={activeEmbed}
+                                    width="100%"
+                                    height="100%"
+                                    allow="autoplay; fullscreen"
+                                    allowFullScreen
+                                    className="border-0 insight_drive_preview"
                                     style={{
-                                        position: "relative",
+                                        position: "absolute",
+                                        top: 0,
+                                        left: 0,
                                         width: "100%",
                                         height: "100%",
-                                        padding: 0,
                                         border: "none",
-                                        background: "#000",
-                                        cursor: "pointer",
-                                        display: "block",
                                     }}
-                                >
-                                    <img
-                                        src={poster}
-                                        alt={title}
-                                        onError={(e) => {
-                                            if (!e.currentTarget.dataset.fallbackApplied) {
-                                                e.currentTarget.dataset.fallbackApplied = "1";
-                                                e.currentTarget.src = "images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg";
+                                    title={title}
+                                />
+                            </div>
+                        ) : (
+                            <div style={{ position: "relative", width: "100%", height: "100%", background: "#0b0b0b" }}>
+                                <img
+                                    src={poster}
+                                    alt={title}
+                                    referrerPolicy="no-referrer"
+                                    decoding="async"
+                                    onError={(e) => {
+                                        if (!e.currentTarget.dataset.fallbackApplied) {
+                                            e.currentTarget.dataset.fallbackApplied = "1";
+                                            e.currentTarget.src = "images/5303eac8-5f0c-4993-81d0-73f502800c69.jpg";
+                                        }
+                                    }}
+                                    className="insight_poster_img"
+                                />
+                                {activeEmbed && (
+                                    <button
+                                        type="button"
+                                        aria-label={`Play ${title}`}
+                                        onClick={(e) => {
+                                            const item = e.currentTarget.closest('.insight_item');
+                                            if (!item || item.classList.contains('is-active')) {
+                                                setIsPlaying(true);
                                             }
                                         }}
                                         style={{
-                                            width: "100%",
-                                            height: "100%",
-                                            objectFit: "cover",
-                                            display: "block",
-                                        }}
-                                    />
-                                    <span
-                                        aria-hidden="true"
-                                        style={{
                                             position: "absolute",
                                             inset: 0,
+                                            zIndex: 2,
+                                            padding: 0,
+                                            border: "none",
+                                            background: "rgba(0, 0, 0, 0.22)",
+                                            cursor: "pointer",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
-                                            background: "rgba(0, 0, 0, 0.22)",
                                         }}
                                     >
                                         <span
+                                            aria-hidden="true"
                                             style={{
                                                 width: "56px",
                                                 height: "56px",
@@ -171,21 +168,9 @@ const INSIGHT_TITLES = [
                                                 <path d="M8 5v14l11-7z" />
                                             </svg>
                                         </span>
-                                    </span>
-                                </button>
-                            )
-                        ) : (
-                            <video
-                                src={videoSrc}
-                                playsInline
-                                loop
-                                muted
-                                preload="auto"
-                                poster={poster}
-                                className="u-video"
-                                onError={() => setUseDrivePreview(true)}
-                            >
-                            </video>
+                                    </button>
+                                )}
+                            </div>
                         )}
 
                         <VideoImageLink imageId={imageId} />

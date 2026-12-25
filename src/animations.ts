@@ -601,11 +601,25 @@ function initInsightCarousel(): Cleanup {
     slides.forEach((s, i) => {
       s.classList.toggle('is-active', i === index)
       const v = s.querySelector('video')
-      if (v && (v.getAttribute('src') || v.querySelector('source'))) {
-        v.muted = true
-        v.loop = true
-        if (inView && i === index) v.play().catch(() => {})
-        else v.pause()
+      if (v) {
+        const remoteSrc = v.dataset.videoSrc || v.getAttribute('src')
+        if (inView && i === index && remoteSrc) {
+          if (v.getAttribute('src') !== remoteSrc) {
+            v.src = remoteSrc
+          }
+          v.muted = true
+          v.loop = true
+          v.preload = 'auto'
+          v.play().catch(() => {})
+        } else {
+          v.pause()
+          v.classList.remove('is-playing')
+          if (v.dataset.videoSrc && v.hasAttribute('src')) {
+            // Release inactive Drive stream so only the active card uses bandwidth & decoder slots.
+            v.removeAttribute('src')
+            v.load()
+          }
+        }
       }
       const iframe = s.querySelector('iframe')
       if (iframe?.contentWindow) {

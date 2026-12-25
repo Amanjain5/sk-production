@@ -8,32 +8,36 @@ type Project = {
   variant?: string
   driveId: string
   name: string
+  width: number
+  height: number
 }
 
-const GALLERY_DRIVE_IDS = [
-  '1IuvsSjh7ig_aBuK-cAgvTKjEVwLDAY8T',
-  '1tV99oHtb8Az5AO3aH6iPzReUaGbfHlE0',
-  '1TD4Jg-K-T2u2cbXkv_hxdkCltJlusCUo',
-  '1-96I8HWodwp_1Ij4YGmO3jrYgxNVYA9G',
-  '1OG4jzqYISLX2fNGWb2czmeZrZhG9rCzt',
-  '1pAYcMWMQCRk70P2Cm0WeIHnCUglwuMS0',
-  '1hWyJ4cq2-QfYGJ4OQUHHWeNDKGRVMmBr',
-  '1Qh4fOgzLkePJE-y58-IaQZ1H-WTUWfu6',
-  '17ieZuoYYtXe48puYS4i96xycwi0jtt_0',
-  '17tdqX72flkNaH-YbzW8lnnEMJIB3zfqQ',
-  '1ZGIGji_6BUtDP6U6_XYCKZCFxnxLTm3p',
-  '1yaU0SRPgBzBn3P1SFW470JnnEyRzk0LN',
-  '1zfczpoM5XmB7p8Hp_9MsJFx5vBJ0VoDG',
-  '1MW2UcYLIVScUd_T5PwlxPl8dSPw3WMQz',
-  '1KOzNQuVeGz5eLyJd57UBvBfWWUP3qcCX',
-  '1eHiBN6VnnMFGTdoI4R-k6_3xa_qYd1yZ',
-] as const
+const GALLERY_VIDEOS: ReadonlyArray<{ id: string; width: number; height: number; variant?: string }> = [
+  { id: '1IuvsSjh7ig_aBuK-cAgvTKjEVwLDAY8T', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1tV99oHtb8Az5AO3aH6iPzReUaGbfHlE0', width: 1280, height: 720, variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d' },
+  { id: '1TD4Jg-K-T2u2cbXkv_hxdkCltJlusCUo', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1-96I8HWodwp_1Ij4YGmO3jrYgxNVYA9G', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1OG4jzqYISLX2fNGWb2czmeZrZhG9rCzt', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1pAYcMWMQCRk70P2Cm0WeIHnCUglwuMS0', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1hWyJ4cq2-QfYGJ4OQUHHWeNDKGRVMmBr', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1Qh4fOgzLkePJE-y58-IaQZ1H-WTUWfu6', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '17ieZuoYYtXe48puYS4i96xycwi0jtt_0', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '17tdqX72flkNaH-YbzW8lnnEMJIB3zfqQ', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1ZGIGji_6BUtDP6U6_XYCKZCFxnxLTm3p', width: 1080, height: 1920, variant: 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d' },
+  { id: '1yaU0SRPgBzBn3P1SFW470JnnEyRzk0LN', width: 1280, height: 720, variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d' },
+  { id: '1zfczpoM5XmB7p8Hp_9MsJFx5vBJ0VoDG', width: 1280, height: 480, variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0' },
+  { id: '1MW2UcYLIVScUd_T5PwlxPl8dSPw3WMQz', width: 1280, height: 480, variant: 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0' },
+  { id: '1KOzNQuVeGz5eLyJd57UBvBfWWUP3qcCX', width: 1920, height: 1080, variant: 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d' },
+  { id: '1eHiBN6VnnMFGTdoI4R-k6_3xa_qYd1yZ', width: 1280, height: 960, variant: 'w-variant-49c442d0-a965-d844-8598-9fcd3eb4b747' },
+]
 
-const PROJECTS: Project[] = GALLERY_DRIVE_IDS.map((driveId, index) => ({
+const PROJECTS: Project[] = GALLERY_VIDEOS.map((item, index) => ({
   slug: `skyp-film-${index + 1}`,
-  driveId,
+  driveId: item.id,
   name: `SKYP Production ${String(index + 1).padStart(2, '0')}`,
-  variant: [undefined, 'w-variant-2c2717e7-e577-3385-0191-cd4bca0914a0', 'w-variant-0ad676cc-9d49-5d4b-30df-dd27f0de633d', undefined, 'w-variant-4caaf0cc-c190-4663-6652-95a01f6e701d'][index % 5],
+  width: item.width,
+  height: item.height,
+  variant: item.variant,
 }))
 
 const CORNER_VARIANTS = [
@@ -68,9 +72,9 @@ function ProjectItem({ p }: { p: Project }) {
     <div role="listitem" className="projects_item_wrap w-dyn-item">
       <div role="button" tabIndex={0} aria-label={`Watch ${p.name}`} onClick={() => setOpen(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true) } }} className="projects_item">
         <div className={`projects_item_outer${v}`}>
-          <div className="projects_item_visual_wrap">
+          <div className="projects_item_visual_wrap" style={{ aspectRatio: `${p.width} / ${p.height}` }}>
             <span className="projects_video_placeholder">{p.name}</span>
-            <img src={poster} loading="lazy" alt="" onError={(e) => { e.currentTarget.style.display = 'none' }} className="u-cover" />
+            <img src={poster} loading="lazy" decoding="async" referrerPolicy="no-referrer" alt="" onError={(e) => { e.currentTarget.style.display = 'none' }} className="u-cover" />
             <div className="projects_item_visual_gradient" />
             <span className="projects_video_play" aria-hidden="true">▶</span>
             <span className="projects_video_caption">{p.name}</span>
@@ -102,7 +106,7 @@ function ProjectItem({ p }: { p: Project }) {
               <div className="project_dialog_slot">
                 <div className="project_dialog_visuals_wrap">
                   <div className="project_dialog_thumbnail_wrap">
-                    <img loading="lazy" src={poster} alt="" className="project_dialog_thumbnail_img" />
+                    <img loading="lazy" decoding="async" referrerPolicy="no-referrer" src={poster} alt="" className="project_dialog_thumbnail_img" />
                   </div>
                   <div className={`project_dialog_video_wrap${v}`}>
                     {open && <iframe src={`https://drive.google.com/file/d/${p.driveId}/preview`} title={p.name} allow="autoplay; fullscreen" allowFullScreen className="project_dialog_video" />}
@@ -136,7 +140,40 @@ function ProjectItem({ p }: { p: Project }) {
   )
 }
 
+function useMasonryColCount(): number {
+  const getCount = () => {
+    if (typeof window === 'undefined') return 3
+    if (window.innerWidth <= 600) return 1
+    if (window.innerWidth <= 991) return 2
+    return 3
+  }
+  const [cols, setCols] = useState(getCount)
+  useEffect(() => {
+    const onResize = () => setCols(getCount())
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return cols
+}
+
+function distributeByHeight(items: Project[], colCount: number): Project[][] {
+  const cols: Project[][] = Array.from({ length: colCount }, () => [])
+  const heights = new Array<number>(colCount).fill(0)
+  for (const item of items) {
+    let shortest = 0
+    for (let i = 1; i < colCount; i++) {
+      if (heights[i] < heights[shortest]) shortest = i
+    }
+    cols[shortest].push(item)
+    heights[shortest] += item.height / item.width + 0.12
+  }
+  return cols
+}
+
 function GalleryPage() {
+  const colCount = useMasonryColCount()
+  const columns = distributeByHeight(PROJECTS, colCount)
+
   return (
     <main className="page_main">
       <section className="project_hero_wrap u-section">
@@ -175,7 +212,11 @@ function GalleryPage() {
           <div className="projects_layout">
             <div className="projects_list_wrap w-dyn-list">
               <div role="list" className="projects_list w-dyn-items">
-                {PROJECTS.map((p) => <ProjectItem key={p.slug} p={p} />)}
+                {columns.map((col, colIdx) => (
+                  <div key={colIdx} className="projects_col">
+                    {col.map((p) => <ProjectItem key={p.slug} p={p} />)}
+                  </div>
+                ))}
               </div>
             </div>
           </div>

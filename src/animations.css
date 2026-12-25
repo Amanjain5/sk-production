@@ -32,6 +32,9 @@ html.is-loading, html.is-loading body { overflow: hidden !important; }
 .insight_item.is-active .insight_visual_wrap { opacity: 1; filter: grayscale(0%); }
 .insight_item.is-active .insight_corner_wrap { opacity: 1; }
 .insight_item video { width: 100%; height: 100%; object-fit: cover; }
+.insight_poster_img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
+.insight_item video.u-video { position: relative; z-index: 1; opacity: 0; transition: opacity 0.35s ease; }
+.insight_item video.u-video.is-playing { opacity: 1; }
 .insight_item iframe { width: 100%; height: 100%; border: none; }
 .insight_item:not(.is-active) iframe { pointer-events: none; }
 .insight_nav_wrap .button_arrow_wrap { pointer-events: auto; }
