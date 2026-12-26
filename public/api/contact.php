@@ -19,15 +19,26 @@ $sanitizeHeader = static function ($value) {
     return trim(str_replace(["\r", "\n"], '', (string) $value));
 };
 
+$type = $sanitizeHeader($data['type'] ?? 'inquiry');
 $firstName = $sanitizeHeader($data['firstName'] ?? '');
 $lastName = $sanitizeHeader($data['lastName'] ?? '');
 $email = $sanitizeHeader($data['email'] ?? '');
-$description = trim((string) ($data['description'] ?? ''));
 
-if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $description === '') {
-    http_response_code(422);
-    echo json_encode(['success' => false, 'message' => 'Please fill in all fields with a valid email address.']);
-    exit;
+if ($type === 'application') {
+    $expertise = $sanitizeHeader($data['expertise'] ?? '');
+    $experience = $sanitizeHeader($data['experience'] ?? '');
+    if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $expertise === '' || $experience === '') {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'message' => 'Please fill in all fields with a valid email address.']);
+        exit;
+    }
+} else {
+    $description = trim((string) ($data['description'] ?? ''));
+    if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $description === '') {
+        http_response_code(422);
+        echo json_encode(['success' => false, 'message' => 'Please fill in all fields with a valid email address.']);
+        exit;
+    }
 }
 
 $config = [
@@ -143,12 +154,22 @@ function sendSmtpSsl(array $cfg, string $replyToEmail, string $replyToName, stri
 }
 
 $fullName = trim($firstName . ' ' . $lastName);
-$subject = 'New Project Inquiry - ' . $fullName . ' (SKYP Studio)';
-$body = "New project inquiry from SKYP Creative Studio website:\n\n"
-    . "First Name: {$firstName}\n"
-    . "Last Name: {$lastName}\n"
-    . "Email: {$email}\n\n"
-    . "Project Description:\n{$description}\n";
+if ($type === 'application') {
+    $subject = 'New General Application - ' . $fullName . ' (SKYP Studio)';
+    $body = "New general application from SKYP Creative Studio About page:\n\n"
+        . "First Name: {$firstName}\n"
+        . "Last Name: {$lastName}\n"
+        . "Email: {$email}\n"
+        . "Expertise: {$expertise}\n"
+        . "Years of Experience: {$experience}\n";
+} else {
+    $subject = 'New Project Inquiry - ' . $fullName . ' (SKYP Studio)';
+    $body = "New project inquiry from SKYP Creative Studio website:\n\n"
+        . "First Name: {$firstName}\n"
+        . "Last Name: {$lastName}\n"
+        . "Email: {$email}\n\n"
+        . "Project Description:\n{$description}\n";
+}
 
 try {
     sendSmtpSsl($config, $email, $fullName, $subject, $body);

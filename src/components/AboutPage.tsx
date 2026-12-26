@@ -273,7 +273,7 @@ const team = [
   },
 ]
 
-function ButtonMain({ label, variant, type, modalTrigger }: { label: string; variant?: string; type: 'button' | 'submit'; modalTrigger?: string }) {
+function ButtonMain({ label, variant, type, modalTrigger, disabled }: { label: string; variant?: string; type: 'button' | 'submit'; modalTrigger?: string; disabled?: boolean }) {
   const v = variant ? ' ' + variant : ''
   return (
     <div data-button={variant ? ' no-transition' : ' '} data-trigger="hover focus" data-hover-btn-40="true" data-modal-trigger={modalTrigger} className={'button_main_wrap' + v}>
@@ -284,7 +284,7 @@ function ButtonMain({ label, variant, type, modalTrigger }: { label: string; var
         <div aria-hidden="true" className={'button_main_text' + v}>{label}</div>
       </div>
       <div className="clickable_wrap u-cover-absolute">
-        <button type={type} aria-label={label} className="clickable_btn"></button>
+        <button type={type} disabled={disabled} aria-label={label} className="clickable_btn"></button>
       </div>
       <div data-button-icon="right" className={'button_main_icon_wrap' + v}>
         <div className="button_main_icon"><ArrowIcon /></div>
@@ -305,9 +305,53 @@ function FormField({ label, name, placeholder, type = 'text', hiddenLabel }: { l
 
 function TeamSection() {
   const [applied, setApplied] = useState(false)
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [applyError, setApplyError] = useState<string | null>(null)
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setApplied(true)
+    if (submitting) return
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const firstName = String(formData.get('FirstName') || '').trim()
+    const lastName = String(formData.get('LastName') || '').trim()
+    const email = String(formData.get('Email') || '').trim()
+    const expertise = String(formData.get('Expertise') || '').trim()
+    const experience = String(formData.get('Years of Experience') || '').trim()
+
+    setSubmitting(true)
+    setApplyError(null)
+
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          type: 'application',
+          firstName,
+          lastName,
+          email,
+          expertise,
+          experience,
+        }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!data) {
+        throw new Error('Mail service runs on the live Hostinger server (/api/contact.php).')
+      }
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send application right now.')
+      }
+      form.reset()
+      setApplied(true)
+    } catch (err) {
+      setApplyError(err instanceof Error ? err.message : 'Oops! Something went wrong while submitting the form.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -377,27 +421,27 @@ function TeamSection() {
                       id="wf-form-Apply-Form"
                       name="wf-form-Apply-Form"
                       data-name="Apply Form"
-                      method="get"
+                      method="post"
                       className="apply_form_wrap"
                       onSubmit={onSubmit}
                       style={applied ? { display: 'none' } : undefined}
                     >
                       <div className="apply_form_col u-grid-autofill">
-                        <FormField label="Name" name="Vorname" placeholder="Vorname" />
-                        <FormField label="Name" name="Nachname" placeholder="Nachname" hiddenLabel />
+                        <FormField label="Name" name="FirstName" placeholder="FirstName" />
+                        <FormField label="Name" name="LastName" placeholder="Lastname" hiddenLabel />
                       </div>
-                      <FormField label="E-Mail" name="E-Mail" placeholder="Deine Email Adresse" type="email" />
-                      <FormField label="Expertise" name="Expertise" placeholder="Spezialisiertes Wissen" />
-                      <FormField label="Jahre an Erfahrung" name="Jahre an Erfahrung" placeholder="Dauer des beruflichen Werdegangs" />
+                      <FormField label="E-Mail" name="Email" placeholder="Your email address" type="email" />
+                      <FormField label="Expertise" name="Expertise" placeholder="Specialized knowledge" />
+                      <FormField label="Years of Experience" name="Years of Experience" placeholder="Duration of professional career" />
                       <div className="w-form-formrecaptcha g-recaptcha g-recaptcha-error g-recaptcha-disabled g-recaptcha-invalid-key"></div>
                       <div className="apply_form_btn_wrap">
-                        <ButtonMain label="Einreichen" type="submit" />
+                        <ButtonMain label={submitting ? 'Submitting...' : 'Submit'} type="submit" disabled={submitting} />
                       </div>
                     </form>
                     <div className="w-form-done" style={applied ? { display: 'block', backgroundColor: 'transparent' } : undefined}>
                       <div>Thank you! Your submission has been received!</div>
                     </div>
-                    <div className="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div>
+                    <div className="w-form-fail" style={applyError ? { display: 'block', backgroundColor: 'transparent', color: '#ff4d4d' } : undefined}><div>{applyError || 'Oops! Something went wrong while submitting the form.'}</div></div>
                   </div>
                 </div>
               </div>

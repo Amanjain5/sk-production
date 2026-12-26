@@ -66,6 +66,15 @@
 .apply_form_col { width: 100%; }
 .apply_form_col.u-grid-autofill { --_column-count---value: 2; grid-template-columns: repeat(auto-fill, minmax(min(max(15rem, (100% - ((var(--_column-count---value) - 1) * var(--_gap---size))) / var(--_column-count---value)), 100%), 1fr)); align-items: end; }
 .apply_form_btn_wrap { justify-content: flex-end; align-items: center; display: flex; }
+.apply_form_wrap .form_main_field:-webkit-autofill,
+.apply_form_wrap .form_main_field:-webkit-autofill:hover,
+.apply_form_wrap .form_main_field:-webkit-autofill:focus {
+  -webkit-text-fill-color: inherit;
+  -webkit-box-shadow: 0 0 0 1000px rgba(16, 16, 16, 0.98) inset;
+  box-shadow: 0 0 0 1000px rgba(16, 16, 16, 0.98) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.apply_form_wrap .clickable_btn:disabled { cursor: wait; }
 .team_visual_corners { position: absolute; inset: 0%; }
 .testimonial_nav_wrap { z-index: 9; pointer-events: none; justify-content: space-between; width: 100%; display: flex; position: absolute; }
 .testi_avatar_img { border-radius: 0.25rem; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
