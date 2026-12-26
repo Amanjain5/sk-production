@@ -19,6 +19,8 @@ import GalleryItem from './GalleryItem.tsx'
                                 horizontalVariant="is-v-1"
                                 firstVariant="1"
                                 firstImgId="45"
+                                secondVariant="2"
+                                secondImgId="46"
                                 bottomVariant="3"
                                 bottomImgId="47"
                             />
@@ -40,7 +42,7 @@ import GalleryItem from './GalleryItem.tsx'
                                 firstVariant="7"
                                 firstImgId="51"
                                 secondVariant="8"
-                                secondImgId="52"
+                                secondImgId="70"
                                 bottomVariant="9"
                                 bottomImgId="53"
                             />
@@ -59,7 +61,7 @@ import GalleryItem from './GalleryItem.tsx'
                             <GalleryColumn
                                 type="single"
                                 firstVariant="4"
-                                firstImgId="57"
+                                firstImgId="71"
                             />
 
                             <GalleryColumn
@@ -75,9 +77,15 @@ import GalleryItem from './GalleryItem.tsx'
                                 firstVariant="7"
                                 firstImgId="60"
                                 secondVariant="8"
-                                secondImgId="61"
+                                secondImgId="72"
                                 bottomVariant="9"
                                 bottomImgId="62"
+                            />
+
+                            <GalleryColumn
+                                type="single"
+                                firstVariant="4"
+                                firstImgId="52"
                             />
 
                             <GalleryColumn
@@ -92,33 +100,19 @@ import GalleryItem from './GalleryItem.tsx'
                             />
 
                             <GalleryColumn
+                                type="horizontal"
+                                firstVariant="7"
+                                firstImgId="61"
+                                secondVariant="8"
+                                secondImgId="73"
+                                bottomVariant="9"
+                                bottomImgId="57"
+                            />
+
+                            <GalleryColumn
                                 type="single"
                                 firstVariant="4"
                                 firstImgId="66"
-                            />
-
-                            <GalleryColumn
-                                type="single"
-                                firstVariant="4"
-                                firstImgId="70"
-                            />
-
-                            <GalleryColumn
-                                type="single"
-                                firstVariant="4"
-                                firstImgId="71"
-                            />
-
-                            <GalleryColumn
-                                type="single"
-                                firstVariant="4"
-                                firstImgId="72"
-                            />
-
-                            <GalleryColumn
-                                type="single"
-                                firstVariant="4"
-                                firstImgId="73"
                             />
                         </div>
                     </div>

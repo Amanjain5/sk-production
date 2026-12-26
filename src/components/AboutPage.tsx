@@ -427,8 +427,8 @@ function TeamSection() {
                       style={applied ? { display: 'none' } : undefined}
                     >
                       <div className="apply_form_col u-grid-autofill">
-                        <FormField label="Name" name="FirstName" placeholder="FirstName" />
-                        <FormField label="Name" name="LastName" placeholder="Lastname" hiddenLabel />
+                        <FormField label="Name" name="First name" placeholder="First name" />
+                        <FormField label="Name" name="Last name" placeholder="Last name" hiddenLabel />
                       </div>
                       <FormField label="E-Mail" name="Email" placeholder="Your email address" type="email" />
                       <FormField label="Expertise" name="Expertise" placeholder="Specialized knowledge" />
