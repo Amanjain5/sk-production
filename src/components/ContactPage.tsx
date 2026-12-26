@@ -4,6 +4,8 @@ import '../stylesheets/contact.css'
 
 const CDN = 'https://cdn.prod.website-files.com/6a017aab5e6bd1ba8a0e742e'
 const TEXTURE = `${CDN}/6a326684e20ccff14d1f110b_615341e4ea439979f5325bf20556ac98_texture`
+const CONTACT_EMAIL = 'skypcreativestudio@gmail.com'
+const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
 
 function Arrow() {
   return (
@@ -48,6 +50,8 @@ function Field({ label, hidden, children }: { label: string; hidden?: boolean; c
 
 export default function ContactPage() {
   const [done, setDone] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const location = useLocation()
 
   useEffect(() => {
@@ -64,9 +68,50 @@ export default function ContactPage() {
     }
   }, [location.hash, location.key])
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setDone(true)
+    if (submitting) return
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const firstName = String(formData.get('First name') || '').trim()
+    const lastName = String(formData.get('Last name') || '').trim()
+    const email = String(formData.get('E-Mail') || '').trim()
+    const description = String(formData.get('Project Description') || '').trim()
+
+    setSubmitting(true)
+    setError(null)
+
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: `${firstName} ${lastName}`.trim(),
+          'First name': firstName,
+          'Last name': lastName,
+          email,
+          'Project Description': description,
+          _replyto: email,
+          _subject: `New Project Inquiry — ${firstName} ${lastName}`.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      const ok = res.ok && (data.success === true || data.success === 'true')
+      if (!ok) {
+        throw new Error(data.message || 'Unable to send inquiry right now.')
+      }
+      form.reset()
+      setDone(true)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Oops! Something went wrong while submitting the form.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -120,7 +165,7 @@ export default function ContactPage() {
                     id="wf-form-Contact-Form"
                     name="wf-form-Contact-Form"
                     data-name="Contact Form"
-                    method="get"
+                    method="post"
                     className="contact_form_wrap"
                     aria-label="Contact Form"
                     onSubmit={onSubmit}
@@ -145,10 +190,10 @@ export default function ContactPage() {
                         <div className="button_main_icon"><Arrow /></div>
                       </div>
                       <div className="button_main_element">
-                        <div aria-hidden="true" className="button_main_text">PROJECT INQUIRY</div>
+                        <div aria-hidden="true" className="button_main_text">{submitting ? 'SENDING...' : 'PROJECT INQUIRY'}</div>
                       </div>
                       <div className="clickable_wrap u-cover-absolute">
-                        <button type="submit" aria-label="PROJECT INQUIRY" className="clickable_btn"></button>
+                        <button type="submit" disabled={submitting} aria-label="PROJECT INQUIRY" className="clickable_btn"></button>
                       </div>
                       <div data-button-icon="right" className="button_main_icon_wrap">
                         <div className="button_main_icon"><Arrow /></div>
@@ -160,8 +205,8 @@ export default function ContactPage() {
                       <div className="contact_form_success_text u-text-style-large">Thank you! We'll get back to you soon.</div>
                     </div>
                   </div>
-                  <div className="form_main_error_wrap w-form-fail" tabIndex={-1} role="region" aria-label="Contact Form failure">
-                    <div className="form_main_error_text">Oops! Something went wrong while submitting the form.</div>
+                  <div className="form_main_error_wrap w-form-fail" tabIndex={-1} role="region" aria-label="Contact Form failure" style={error ? { display: 'block' } : undefined}>
+                    <div className="form_main_error_text">{error || 'Oops! Something went wrong while submitting the form.'}</div>
                   </div>
                 </div>
               </div>
