@@ -158,7 +158,7 @@ function StorySection() {
 const FOUNDERS = [
   {
     index: '01',
-    badge: 'Founder',
+    badge: 'Purab Vadera',
     role: 'Co-Founder',
     studio: 'SKYP Creative Studio',
     src: '/About%20images/optimized/founder-1.jpg',
@@ -169,7 +169,7 @@ const FOUNDERS = [
   },
   {
     index: '02',
-    badge: 'Founder',
+    badge: 'Tushar Sharma',
     role: 'Co-Founder',
     studio: 'SKYP Creative Studio',
     src: '/About%20images/optimized/founder-2.jpg',
@@ -180,7 +180,7 @@ const FOUNDERS = [
   },
   {
     index: '03',
-    badge: 'Founder',
+    badge: 'Yug Jain',
     role: 'Co-Founder',
     studio: 'SKYP Creative Studio',
     src: '/About%20images/optimized/founder-3.jpg',

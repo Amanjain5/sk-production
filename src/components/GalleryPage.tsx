@@ -34,7 +34,7 @@ const GALLERY_VIDEOS: ReadonlyArray<{ id: string; width: number; height: number;
 const PROJECTS: Project[] = GALLERY_VIDEOS.map((item, index) => ({
   slug: `skyp-film-${index + 1}`,
   driveId: item.id,
-  name: `SKYP Production ${String(index + 1).padStart(2, '0')}`,
+  name: `SKYP Production`,
   width: item.width,
   height: item.height,
   variant: item.variant,
@@ -195,7 +195,7 @@ function GalleryPage() {
           </div>
           <div className="project_hero_layout">
             <div className="project_hero_head_wrap">
-              <h1 className="project_hero_heading u-text-style-display u-mix-blend-difference">recent <br />work</h1>
+              <h1 className="project_hero_heading u-text-style-display u-mix-blend-difference">Recent <br />work</h1>
               <div data-number="60" className="c-paragraph w-richtext u-rich-text u-color-faded u-secondary-family u-line-height-2 u-letter-spacing-loose-2">
                 <p>some of our favourite recent projects</p>
               </div>

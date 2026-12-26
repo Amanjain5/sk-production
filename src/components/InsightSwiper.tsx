@@ -23,10 +23,10 @@ const CUSTOM_POSTERS: Partial<Record<(typeof DRIVE_VIDEO_IDS)[number], string>> 
 const INSIGHT_TITLES = [
     'REEBOK INDIA — BRAND CAMPAIGN',
     'MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM',
-    'NEELAM FORESTERIA — RESORT FILM, PACHMARHI',
-    'KAASHI — FABRIC SENSORY REEL SERIES',
-    'OVA — LIFESTYLE AD CAMPAIGN',
-    'SKYP ORIGINAL — FILM 06',
+    'SKYP Original Film - Moun',
+    'Behind The Scene',
+    'Avi Oil Factory Commercial',
+    'Addidas Launch Event',
 ] as const;
 
 // Component
