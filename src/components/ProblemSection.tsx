@@ -21,11 +21,11 @@ const REEL_VIDEO_LINKS = [
 
 // Instagram page links open the matching reel; they cannot be used as <video src>.
 const REEL_INSTAGRAM_LINKS = [
-    'https://www.instagram.com/reel/DdtU948I_oV/?evlk=MW83bmRoNjJ3ODhw', // Eurasia
-    'https://www.instagram.com/reel/DfM4xN1NGC6/?jplx=MTh5OTJtYmE3ZWMzOA==', // Ova
-    'https://www.instagram.com/reel/DU46X2AkunK/?lqvp=cDFud2RvdDRvcTZx', // Yukti
-    'https://www.instagram.com/reel/DaDdnywP21x/?gwpx=MnNlbHV0YWk3cGU3', // After Fly
-    'https://www.instagram.com/reel/Dd81vTcC7R9/?avpt=MXJwaTcwYWlhMmw0NA==', // Shubham One Collection
+    'https://www.instagram.com/reel/DdtU948I_oV/?avpt=NTJsZTAwdzd0dmdp', // Eurasia
+    'https://www.instagram.com/reel/DfM4xN1NGC6/?evlk=MXhxZmtzdWs2ZnduOQ==', // Ova
+    'https://www.instagram.com/reel/DU46X2AkunK/?dmpr=MTMyNHlndjF5a25saQ==', // Yukti
+    'https://www.instagram.com/reel/DaDdnywP21x/?cnvx=NzJlb2Q4MG10Nnlu', // After Fly
+    'https://www.instagram.com/reel/Dd81vTcC7R9/?hvrq=MTlneHRnN2k0aGUxOQ==', // Shubham One Collection
 ] as const;
 
 
