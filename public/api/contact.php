@@ -31,8 +31,9 @@ if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE
 }
 
 $to = 'skypcreativestudio@gmail.com';
+$fromAddress = 'no-reply@skypcreativestudio.com';
 $fullName = trim($firstName . ' ' . $lastName);
-$subject = 'New Project Inquiry — ' . $fullName . ' (SKYP Studio)';
+$subject = '=?UTF-8?B?' . base64_encode('New Project Inquiry - ' . $fullName . ' (SKYP Studio)') . '?=';
 
 $body = "New project inquiry from SKYP Creative Studio website:\n\n"
     . "First Name: {$firstName}\n"
@@ -43,11 +44,17 @@ $body = "New project inquiry from SKYP Creative Studio website:\n\n"
 $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'From: SKYP Studio <no-reply@skypcreativestudio.com>',
+    'From: SKYP Creative Studio <' . $fromAddress . '>',
     'Reply-To: ' . $fullName . ' <' . $email . '>',
+    'X-Mailer: PHP/' . phpversion(),
 ];
 
-$sent = @mail($to, $subject, $body, implode("\r\n", $headers));
+$headerStr = implode("\r\n", $headers);
+$sent = @mail($to, $subject, $body, $headerStr, '-f' . $fromAddress);
+if (!$sent) {
+    $sent = @mail($to, $subject, $body, $headerStr);
+}
+
 if (!$sent) {
     http_response_code(502);
     echo json_encode(['success' => false, 'message' => 'Mail server could not send the inquiry.']);
