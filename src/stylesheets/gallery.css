@@ -111,9 +111,10 @@
 .projects_item_visual_wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .project_dialog_still_img { width: 100%; height: 100%; max-height: 46rem; object-fit: contain; display: block; }
 
-/* Editorial masonry columns matching each video's natural aspect ratio (no cropped thumbnails). */
-.projects_list { display: flex; align-items: flex-start; gap: clamp(.75rem, 1.25vw, 1.25rem); }
-.projects_col { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; gap: clamp(.75rem, 1.25vw, 1.25rem); }
+/* Alternating showcase bands: (2 vertical + stacked shorts) -> (3 vertical parallel) */
+.projects_list { display: flex; flex-direction: column; align-items: stretch; gap: clamp(.75rem, 1.25vw, 1.25rem); }
+.projects_band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.25vw, 1.25rem); align-items: center; width: 100%; }
+.projects_band_stack { display: flex; flex-direction: column; justify-content: center; gap: clamp(.75rem, 1.25vw, 1.25rem); min-width: 0; height: 100%; }
 .projects_item_wrap { position: relative; width: 100%; min-width: 0; }
 .projects_item, .projects_item_outer { height: auto; }
 .projects_item_outer, .projects_item_outer:where([class*="w-variant-"]) { min-height: 0; aspect-ratio: auto; padding: clamp(.5rem, 1vw, .875rem); }
@@ -123,8 +124,13 @@
 .projects_item_visual_gradient { z-index: 2; pointer-events: none; }
 .projects_video_caption { position: absolute; z-index: 3; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; color: #fff; font-size: clamp(.75rem, .9vw, .9rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.7); }
 
+@media (max-width: 991px) {
+  .projects_band { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .projects_band.is-split .projects_band_stack { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; height: auto; }
+}
 @media (max-width: 600px) {
   .projects_list { gap: .85rem; }
-  .projects_col { gap: .85rem; }
+  .projects_band { grid-template-columns: 1fr; gap: .85rem; }
+  .projects_band.is-split .projects_band_stack { grid-template-columns: 1fr; gap: .85rem; }
   .projects_item_outer, .projects_item_outer:where([class*="w-variant-"]) { aspect-ratio: auto; min-height: 0; }
 }

@@ -327,40 +327,34 @@ function ProjectItem({ p }: { p: Project }) {
   );
 }
 
-function useMasonryColCount(): number {
-  const getCount = () => {
-    if (typeof window === "undefined") return 3;
-    if (window.innerWidth <= 600) return 1;
-    if (window.innerWidth <= 991) return 2;
-    return 3;
-  };
-  const [cols, setCols] = useState(getCount);
-  useEffect(() => {
-    const onResize = () => setCols(getCount());
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-  return cols;
-}
+type GalleryBand =
+  | { kind: "split"; left: Project; center: Project[]; right: Project }
+  | { kind: "parallel"; items: [Project, Project, Project] };
 
-function distributeByHeight(items: Project[], colCount: number): Project[][] {
-  const cols: Project[][] = Array.from({ length: colCount }, () => []);
-  const heights = new Array<number>(colCount).fill(0);
-  for (const item of items) {
-    let shortest = 0;
-    for (let i = 1; i < colCount; i++) {
-      if (heights[i] < heights[shortest]) shortest = i;
-    }
-    cols[shortest].push(item);
-    heights[shortest] += item.height / item.width + 0.12;
-  }
-  return cols;
-}
+const GALLERY_BANDS: GalleryBand[] = [
+  {
+    kind: "split",
+    left: PROJECTS[0],
+    center: [PROJECTS[1], PROJECTS[12], PROJECTS[15]],
+    right: PROJECTS[2],
+  },
+  {
+    kind: "parallel",
+    items: [PROJECTS[3], PROJECTS[4], PROJECTS[5]],
+  },
+  {
+    kind: "split",
+    left: PROJECTS[6],
+    center: [PROJECTS[11], PROJECTS[13], PROJECTS[14]],
+    right: PROJECTS[7],
+  },
+  {
+    kind: "parallel",
+    items: [PROJECTS[8], PROJECTS[9], PROJECTS[10]],
+  },
+];
 
 function GalleryPage() {
-  const colCount = useMasonryColCount();
-  const columns = distributeByHeight(PROJECTS, colCount);
-
   return (
     <main className="page_main">
       <section className="project_hero_wrap u-section">
@@ -433,13 +427,25 @@ function GalleryPage() {
           <div className="projects_layout">
             <div className="projects_list_wrap w-dyn-list">
               <div role="list" className="projects_list w-dyn-items">
-                {columns.map((col, colIdx) => (
-                  <div key={colIdx} className="projects_col">
-                    {col.map((p) => (
-                      <ProjectItem key={p.slug} p={p} />
-                    ))}
-                  </div>
-                ))}
+                {GALLERY_BANDS.map((band, bandIdx) =>
+                  band.kind === "split" ? (
+                    <div key={bandIdx} className="projects_band is-split">
+                      <ProjectItem p={band.left} />
+                      <div className="projects_band_stack">
+                        {band.center.map((p) => (
+                          <ProjectItem key={p.slug} p={p} />
+                        ))}
+                      </div>
+                      <ProjectItem p={band.right} />
+                    </div>
+                  ) : (
+                    <div key={bandIdx} className="projects_band is-parallel">
+                      {band.items.map((p) => (
+                        <ProjectItem key={p.slug} p={p} />
+                      ))}
+                    </div>
+                  ),
+                )}
               </div>
             </div>
           </div>
