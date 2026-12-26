@@ -362,7 +362,7 @@ function TeamSection() {
           <div className="team_top_wrap">
             <Tag text="The Team" />
             <div data-number="58" className="c-paragraph w-variant-fdb8e663-01e0-aae6-13eb-e6dfca16b689 w-richtext u-rich-text u-weight-medium u-line-height-6 u-letter-spacing-loose-2 u-color-faded u-text-wrap-default">
-              <p><em>A small crew that delivers everything in-house.From first call to final cut, you work with the same people. No agency layers, no handovers, no lost-in-translation moments.</em></p>
+              <p><em>A small crew that delivers everything in-house. From first call to final cut, you work with the same people. No agency layers, no handovers, no lost-in-translation moments.</em></p>
             </div>
           </div>
           <div className="team_list u-grid-autofill">
@@ -477,11 +477,11 @@ const testimonials = [
   {
     quote:
       '"We came to Skyp with a product that\'s hard to explain: a dumbbell that\'s also décor. Within the first meeting they had seven clear ad ideas, and the shoot felt calm and well planned instead of rushed. What stood out was how they thought beyond one ad film. From a single villa shoot we got reels, stills, highlights and workout tutorials across all four colours. That was months of content from one production."',
-    author: 'OVA — Sakshi and Swapnil, Founder',
+    author: 'OVA — Sakshi and Swapnil, Founders',
   },
   {
     quote:
-      '"Real estate content usually means drone shots and brochure lines. Skyp took a different route from day one. They found the one idea that sets Shubham Eleven apart, 100 feet of open space between facing plots, and built the whole story around it. Communication was direct, scripts came fast, and every reel felt premium without losing clarity. We didn\'t just get good-looking videos. Buyers finally understood the project."',
+      '"Real estate content usually means drone shots and brochure lines. Skyp took a different route from day one. They found the one idea that sets Shubham One apart, 100 feet of open space between facing plots, and built the whole story around it. Communication was direct, scripts came fast, and every reel felt premium without losing clarity. We didn\'t just get good-looking videos. Buyers finally understood the project."',
     author: 'Anant Mantri — Shubham Group, Indore',
   },
   {

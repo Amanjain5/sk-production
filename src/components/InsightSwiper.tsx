@@ -24,9 +24,9 @@ const INSIGHT_TITLES = [
     'REEBOK INDIA — BRAND CAMPAIGN',
     'MADHURI OIL — “GHAR KA SWAAD” DIWALI FILM',
     'SKYP Original Film - Moun',
-    'Behind The Scene',
+    'Behind The Scenes',
     'Avi Oil Factory Commercial',
-    'Addidas Launch Event',
+    'Adidas Launch Event',
 ] as const;
 
 // Component

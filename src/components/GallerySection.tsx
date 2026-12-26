@@ -96,6 +96,30 @@ import GalleryItem from './GalleryItem.tsx'
                                 firstVariant="4"
                                 firstImgId="66"
                             />
+
+                            <GalleryColumn
+                                type="single"
+                                firstVariant="4"
+                                firstImgId="70"
+                            />
+
+                            <GalleryColumn
+                                type="single"
+                                firstVariant="4"
+                                firstImgId="71"
+                            />
+
+                            <GalleryColumn
+                                type="single"
+                                firstVariant="4"
+                                firstImgId="72"
+                            />
+
+                            <GalleryColumn
+                                type="single"
+                                firstVariant="4"
+                                firstImgId="73"
+                            />
                         </div>
                     </div>
                 </section>

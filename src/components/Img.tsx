@@ -351,6 +351,22 @@ export const Img = ({ id }) => {
         return (
             <img loading={"lazy"} alt={"SKYP Creative Studios"} className={"footer_logo_img"} src={"assets/Skyp logo.png"}></img>
         );
+    case "70":
+        return (
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Desert Campaign Frame 1"} className={"u-cover"} style={{ objectPosition: "50% 15%" }} src={"/gallery/optimized/GTH04126.webp"}></img>
+        );
+    case "71":
+        return (
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Desert Campaign Frame 2"} className={"u-cover"} style={{ objectPosition: "50% 15%" }} src={"/gallery/optimized/14.webp"}></img>
+        );
+    case "72":
+        return (
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Desert Campaign Frame 3"} className={"u-cover"} style={{ objectPosition: "50% 15%" }} src={"/gallery/optimized/12-2.webp"}></img>
+        );
+    case "73":
+        return (
+            <img loading={"eager"} decoding={"async"} fetchPriority={"low"} alt={"SKYP Desert Campaign Frame 4"} className={"u-cover"} style={{ objectPosition: "50% 45%" }} src={"/gallery/optimized/GTH04150.webp"}></img>
+        );
     default:
         return null;
     }

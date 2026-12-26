@@ -146,7 +146,7 @@ export default function ContactPage() {
                 <div className="contact_item">
                   <ItemHeading>Adress</ItemHeading>
                   <div data-number="20" className="c-paragraph w-variant-fdb8e663-01e0-aae6-13eb-e6dfca16b689 w-richtext u-rich-text u-weight-medium u-line-height-6 u-letter-spacing-loose-2 u-color-faded u-max-width-none-mobile">
-                    <p>SKYP studio<br />102-kalindi square behind lotus electronics mr9 indore,<br />India</p>
+                    <p>SKYP Creative Studio<br />102-Kalindi Square Behind Lotus Electronics MR9 Indore,<br />India</p>
                   </div>
                 </div>
               </div>

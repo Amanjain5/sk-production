@@ -411,7 +411,7 @@ function GalleryPage() {
                 data-number="60"
                 className="c-paragraph w-richtext u-rich-text u-color-faded u-secondary-family u-line-height-2 u-letter-spacing-loose-2"
               >
-                <p>some of our favourite recent projects</p>
+                <p>Some of our favourite recent projects</p>
               </div>
             </div>
           </div>
