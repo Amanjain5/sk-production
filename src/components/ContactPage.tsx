@@ -4,8 +4,7 @@ import '../stylesheets/contact.css'
 
 const CDN = 'https://cdn.prod.website-files.com/6a017aab5e6bd1ba8a0e742e'
 const TEXTURE = `${CDN}/6a326684e20ccff14d1f110b_615341e4ea439979f5325bf20556ac98_texture`
-const CONTACT_EMAIL = 'skypcreativestudio@gmail.com'
-const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
+const WEB3FORMS_ACCESS_KEY = ((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_WEB3FORMS_ACCESS_KEY ?? '').trim()
 
 function Arrow() {
   return (
@@ -82,29 +81,51 @@ export default function ContactPage() {
     setError(null)
 
     try {
-      const res = await fetch(CONTACT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: `${firstName} ${lastName}`.trim(),
-          'First name': firstName,
-          'Last name': lastName,
-          email,
-          'Project Description': description,
-          _replyto: email,
-          _subject: `New Project Inquiry — ${firstName} ${lastName}`.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
-      const data = await res.json().catch(() => ({}))
-      const ok = res.ok && (data.success === true || data.success === 'true')
-      if (!ok) {
-        throw new Error(data.message || 'Unable to send inquiry right now.')
+      const payload = { firstName, lastName, email, description }
+      let sent = false
+
+      if (WEB3FORMS_ACCESS_KEY) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New Project Inquiry — ${firstName} ${lastName}`.trim(),
+            from_name: 'SKYP Studio Website',
+            name: `${firstName} ${lastName}`.trim(),
+            email,
+            replyto: email,
+            message: description,
+          }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Unable to send inquiry right now.')
+        }
+        sent = true
+      } else if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        const res = await fetch('/api/contact.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Unable to send inquiry right now.')
+        }
+        sent = true
       }
+
+      if (!sent) {
+        throw new Error('Add your free Web3Forms access key in ContactPage.tsx (or test on the live Hostinger site) to send inquiries directly.')
+      }
+
       form.reset()
       setDone(true)
     } catch (err) {

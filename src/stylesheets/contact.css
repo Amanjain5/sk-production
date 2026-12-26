@@ -36,6 +36,17 @@ textarea.w-input, textarea.w-select { height: auto; }
 .contact_form_wrap .form_main_field { box-sizing: border-box; display: block; width: 100%; min-width: 0; margin: 0; padding: .9rem 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.45); border-radius: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.5; appearance: none; }
 .contact_form_wrap .form_main_field::placeholder { color: rgba(255,255,255,.55); }
 .contact_form_wrap .form_main_field:focus { border-bottom-color: #fff; }
+.contact_form_wrap .form_main_field:-webkit-autofill,
+.contact_form_wrap .form_main_field:-webkit-autofill:hover,
+.contact_form_wrap .form_main_field:-webkit-autofill:focus,
+.contact_form_wrap textarea.form_main_field:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px rgba(16, 16, 16, 0.98) inset;
+  box-shadow: 0 0 0 1000px rgba(16, 16, 16, 0.98) inset;
+  caret-color: #fff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.contact_form_wrap .clickable_btn:disabled { cursor: wait; }
 .contact_form_wrap .form_main_field.is-textarea { min-height: 8rem; resize: vertical; }
 .contact_form_wrap .form_main_label_error { display: none; }
 .contact_form_success_wrap { background-color: var(--swatch--transparent); height: 100%; }
