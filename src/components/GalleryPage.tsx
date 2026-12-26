@@ -159,17 +159,9 @@ function ArrowIcon() {
   );
 }
 
-function ProjectItem({ p }: { p: Project }) {
-  const [open, setOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+function ProjectItem({ p, onOpen }: { p: Project; onOpen: (slug: string) => void }) {
   const v = p.variant ? ` ${p.variant}` : "";
   const poster = `https://drive.google.com/thumbnail?id=${p.driveId}&sz=w1280`;
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
-    if (!open && dialog?.open) dialog.close();
-  }, [open]);
 
   return (
     <div role="listitem" className="projects_item_wrap w-dyn-item">
@@ -177,11 +169,11 @@ function ProjectItem({ p }: { p: Project }) {
         role="button"
         tabIndex={0}
         aria-label={`Watch ${p.name}`}
-        onClick={() => setOpen(true)}
+        onClick={() => onOpen(p.slug)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            setOpen(true);
+            onOpen(p.slug);
           }
         }}
         className="projects_item"
@@ -228,29 +220,83 @@ function ProjectItem({ p }: { p: Project }) {
           </div>
         </div>
       </div>
-      <dialog
-        ref={dialogRef}
-        onCancel={(e) => {
-          e.preventDefault();
-          setOpen(false);
-        }}
-        onClose={() => setOpen(false)}
-        className="project_dialog"
-      >
-        <div className="project_dialog_inner">
-          <div
-            onClick={() => setOpen(false)}
-            className="project_dialog_backdrop"
-          />
-          <div className="project_dialog_content is-fit">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close project preview"
-              className="modal_close_btn"
-            >
-              ×
-            </button>
+    </div>
+  );
+}
+
+function ProjectPreviewDialog({
+  project,
+  onClose,
+  onPrev,
+  onNext,
+}: {
+  project: Project | null;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const v = project?.variant ? ` ${project.variant}` : "";
+  const poster = project
+    ? `https://drive.google.com/thumbnail?id=${project.driveId}&sz=w1280`
+    : "";
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (project && dialog && !dialog.open) dialog.showModal();
+    if (!project && dialog?.open) dialog.close();
+  }, [project]);
+
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [project, onPrev, onNext]);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClose={onClose}
+      className="project_dialog"
+    >
+      <div className="project_dialog_inner">
+        <div onClick={onClose} className="project_dialog_backdrop" />
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onPrev();
+          }}
+          aria-label="Previous video"
+          className="project_dialog_nav_btn is-prev"
+        >
+          <span className="project_dialog_nav_arrow">
+            <ArrowIcon />
+          </span>
+        </button>
+        <div className="project_dialog_content is-fit">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close project preview"
+            className="modal_close_btn"
+          >
+            ×
+          </button>
+          {project && (
             <div data-modal-scroll="" className="project_dialog_scroll">
               <div className="project_dialog_slot">
                 <div className="project_dialog_visuals_wrap">
@@ -265,22 +311,21 @@ function ProjectItem({ p }: { p: Project }) {
                     />
                   </div>
                   <div className={`project_dialog_video_wrap${v}`}>
-                    {open && (
-                      <iframe
-                        src={`https://drive.google.com/file/d/${p.driveId}/preview`}
-                        // title={p.name}
-                        allow="autoplay; fullscreen"
-                        allowFullScreen
-                        className="project_dialog_video"
-                      />
-                    )}
+                    <iframe
+                      key={project.driveId}
+                      src={`https://drive.google.com/file/d/${project.driveId}/preview`}
+                      // title={project.name}
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      className="project_dialog_video"
+                    />
                   </div>
                   <div className="project_dialog_visual_overlay is-top" />
                   <div className="project_dialog_visual_overlay" />
                 </div>
                 <div className="project_dialog_info_wrap">
                   <div className="project_dialog_info_name u-text-style-display u-text-trim-on u-mix-blend-difference u-margin-bottom-6">
-                    {p.name}
+                    {project.name}
                   </div>
                   <div
                     data-button=" "
@@ -320,10 +365,23 @@ function ProjectItem({ p }: { p: Project }) {
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
-      </dialog>
-    </div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onNext();
+          }}
+          aria-label="Next video"
+          className="project_dialog_nav_btn is-next"
+        >
+          <span className="project_dialog_nav_arrow">
+            <ArrowIcon />
+          </span>
+        </button>
+      </div>
+    </dialog>
   );
 }
 
@@ -335,7 +393,7 @@ const GALLERY_BANDS: GalleryBand[] = [
   {
     kind: "split",
     left: PROJECTS[0],
-    center: [PROJECTS[1], PROJECTS[12], PROJECTS[15]],
+    center: [PROJECTS[12], PROJECTS[15]],
     right: PROJECTS[2],
   },
   {
@@ -354,7 +412,24 @@ const GALLERY_BANDS: GalleryBand[] = [
   },
 ];
 
+const DISPLAY_PROJECTS: Project[] = GALLERY_BANDS.flatMap((band) =>
+  band.kind === "split" ? [band.left, ...band.center, band.right] : band.items,
+);
+
 function GalleryPage() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const openBySlug = (slug: string) => {
+    const idx = DISPLAY_PROJECTS.findIndex((item) => item.slug === slug);
+    setActiveIndex(idx >= 0 ? idx : 0);
+  };
+  const stepPreview = (delta: number) => {
+    setActiveIndex((prev) =>
+      prev === null
+        ? null
+        : (prev + delta + DISPLAY_PROJECTS.length) % DISPLAY_PROJECTS.length,
+    );
+  };
+
   return (
     <main className="page_main">
       <section className="project_hero_wrap u-section">
@@ -429,19 +504,26 @@ function GalleryPage() {
               <div role="list" className="projects_list w-dyn-items">
                 {GALLERY_BANDS.map((band, bandIdx) =>
                   band.kind === "split" ? (
-                    <div key={bandIdx} className="projects_band is-split">
-                      <ProjectItem p={band.left} />
+                    <div
+                      key={bandIdx}
+                      className={
+                        bandIdx === 0
+                          ? "projects_band is-split is-first"
+                          : "projects_band is-split"
+                      }
+                    >
+                      <ProjectItem p={band.left} onOpen={openBySlug} />
                       <div className="projects_band_stack">
                         {band.center.map((p) => (
-                          <ProjectItem key={p.slug} p={p} />
+                          <ProjectItem key={p.slug} p={p} onOpen={openBySlug} />
                         ))}
                       </div>
-                      <ProjectItem p={band.right} />
+                      <ProjectItem p={band.right} onOpen={openBySlug} />
                     </div>
                   ) : (
                     <div key={bandIdx} className="projects_band is-parallel">
                       {band.items.map((p) => (
-                        <ProjectItem key={p.slug} p={p} />
+                        <ProjectItem key={p.slug} p={p} onOpen={openBySlug} />
                       ))}
                     </div>
                   ),
@@ -452,6 +534,12 @@ function GalleryPage() {
         </div>
         <div className="u-embed-js w-embed w-script" />
       </section>
+      <ProjectPreviewDialog
+        project={activeIndex === null ? null : DISPLAY_PROJECTS[activeIndex]}
+        onClose={() => setActiveIndex(null)}
+        onPrev={() => stepPreview(-1)}
+        onNext={() => stepPreview(1)}
+      />
     </main>
   );
 }
