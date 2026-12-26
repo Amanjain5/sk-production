@@ -313,9 +313,9 @@ function TeamSection() {
     if (submitting) return
     const form = e.currentTarget
     const formData = new FormData(form)
-    const firstName = String(formData.get('FirstName') || '').trim()
-    const lastName = String(formData.get('LastName') || '').trim()
-    const email = String(formData.get('Email') || '').trim()
+    const firstName = String(formData.get('First name') || formData.get('FirstName') || '').trim()
+    const lastName = String(formData.get('Last name') || formData.get('LastName') || '').trim()
+    const email = String(formData.get('Email') || formData.get('E-Mail') || '').trim()
     const expertise = String(formData.get('Expertise') || '').trim()
     const experience = String(formData.get('Years of Experience') || '').trim()
 
