@@ -80,7 +80,7 @@ export const Img = ({ id }) => {
         );
     case "1":
         return (
-            <img loading={"lazy"} alt={"SKYP Creative Studios"} className={"u-cover u-object-fit-contain"} src={"/assets/Skyp logo.png"}></img>
+            <img loading={"lazy"} alt={"SKYP Creative Studios"} className={"u-cover u-object-fit-contain"} src={"/assets/skyp-logo.webp"}></img>
         );
     case "2":
         return (
@@ -132,7 +132,7 @@ export const Img = ({ id }) => {
         );
     case "14":
         return (
-            <img loading={"lazy"} alt={"Salasar Triumph"} className={"u-object-fit-contain"} src={"/logos/logo-1.svg"}></img>
+            <img loading={"lazy"} alt={"Salasar Triumph"} className={"u-object-fit-contain"} src={"/logos/logo-1.webp"}></img>
         );
     case "15":
         return (
@@ -168,7 +168,7 @@ export const Img = ({ id }) => {
         );
     case "23":
         return (
-            <img loading={"lazy"} alt={"Salasar Triumph"} className={"u-object-fit-contain"} src={"/logos/logo-1.svg"}></img>
+            <img loading={"lazy"} alt={"Salasar Triumph"} className={"u-object-fit-contain"} src={"/logos/logo-1.webp"}></img>
         );
     case "24":
         return (
@@ -204,7 +204,7 @@ export const Img = ({ id }) => {
         );
     case "32":
         return (
-            <img loading={"lazy"} alt={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/Cinematic%20RED%20Camera%20on%20Set.png"}></img>
+            <img loading={"lazy"} alt={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/cinematic-red-camera.webp"}></img>
         );
     case "33":
         return (
@@ -212,7 +212,7 @@ export const Img = ({ id }) => {
         );
     case "34":
         return (
-            <img loading={"lazy"} alt={""} sizes={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/Behind-the-Scenes%20Interview%20Setup.png"}></img>
+            <img loading={"lazy"} alt={""} sizes={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/behind-the-scenes-interview.webp"}></img>
         );
     case "35":
         return (
@@ -220,7 +220,7 @@ export const Img = ({ id }) => {
         );
     case "36":
         return (
-            <img loading={"lazy"} alt={""} sizes={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/Filming%20Among%20Golden%20Desert%20Dunes.png"}></img>
+            <img loading={"lazy"} alt={""} sizes={""} className={"services_img"} style={{ width: "100%", height: "100%", objectFit: "cover" }} src={"/images/filming-desert-dunes.webp"}></img>
         );
     case "37":
         return (
@@ -349,7 +349,7 @@ export const Img = ({ id }) => {
         );
     case "69":
         return (
-            <img loading={"lazy"} alt={"SKYP Creative Studios"} className={"footer_logo_img"} src={"assets/Skyp logo.png"}></img>
+            <img loading={"lazy"} alt={"SKYP Creative Studios"} className={"footer_logo_img"} src={"/assets/skyp-logo.webp"}></img>
         );
     case "70":
         return (

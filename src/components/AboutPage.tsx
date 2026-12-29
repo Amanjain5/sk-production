@@ -63,8 +63,9 @@ function HeroSection() {
       <div className="hero_contain u-container">
         <div className="hero_bg_wrap u-position-relative">
           <img
-            src="/images/Cinematic%20RED%20Camera%20on%20Set.png"
+            src="/images/cinematic-red-camera.webp"
             loading="eager"
+            decoding="async"
             alt=""
             className="u-cover"
           />
@@ -172,7 +173,7 @@ const FOUNDERS = [
     badge: 'Tushar Sharma',
     role: 'Co-Founder',
     studio: 'SKYP Creative Studio',
-    src: '/About%20images/optimized/founder-2.jpg',
+    src: '/About%20images/optimized/founder-2.webp',
     alt: 'SKYP Co-Founder golden-hour outdoor portrait',
     objectPosition: 'center 22%',
     instagram: 'https://www.instagram.com/officialtush?fqnt=MTY0a3VkNnYwNmloMw==',

@@ -525,15 +525,23 @@ function initClientsSlider(): Cleanup {
   const logoList = wrap.querySelector<HTMLElement>('.clients_logo_list')
   const [prevBtn, nextBtn] = Array.from(wrap.querySelectorAll<HTMLElement>('.clients_nav_wrap .button_arrow_wrap'))
   if (!items.length) return () => {}
-  items.forEach((it, i) => {
-    const v = it.querySelector('video')
-    if (v && CLIENT_VIDEOS[i]) setVideoSrc(v, CLIENT_VIDEOS[i])
-  })
   let index = 0
   let timer = 0
+  let inView = false
   let lineAnim: Animation | null = null
 
   const splitLines = (p: HTMLElement) => splitWords(p)
+
+  const syncSlideVideo = (it: HTMLElement, i: number, active: boolean) => {
+    const v = it.querySelector('video')
+    if (!v) return
+    if (active && inView) {
+      if (CLIENT_VIDEOS[i]) setVideoSrc(v, CLIENT_VIDEOS[i])
+      v.play().catch(() => {})
+    } else {
+      v.pause()
+    }
+  }
 
   const show = (next: number, first = false) => {
     const prev = index
@@ -544,9 +552,8 @@ function initClientsSlider(): Cleanup {
       it.style.zIndex = active ? '2' : '1'
       const visual = it.querySelector<HTMLElement>('.clients_top_visual_wrap')
       const card = it.querySelector<HTMLElement>('.clients_card_wrap')
-      const v = it.querySelector('video')
+      syncSlideVideo(it, i, active)
       if (active) {
-        v?.play().catch(() => {})
         if (first) { if (visual) visual.style.opacity = '1'; if (card) card.style.opacity = '1'; return }
         visual?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 200, easing: 'ease-out', fill: 'both' })
         if (card) {
@@ -563,7 +570,6 @@ function initClientsSlider(): Cleanup {
         if (i === prev && !first) visual?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'cubic-bezier(0.45,0,0.55,1)', fill: 'both' })
         else if (visual) { visual.getAnimations().forEach((a) => a.cancel()); visual.style.opacity = '0' }
         if (card) card.style.opacity = '0'
-        v?.pause()
       }
     })
     logos.forEach((l, i) => {
@@ -585,6 +591,14 @@ function initClientsSlider(): Cleanup {
     clearTimeout(timer)
     timer = window.setTimeout(() => show(index + 1), 8000)
   }
+  const clientsIo = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((e) => e.isIntersecting)
+      items.forEach((it, i) => syncSlideVideo(it, i, i === index))
+    },
+    { rootMargin: '600px 0px' },
+  )
+  clientsIo.observe(wrap)
   const onPrev = () => show(index - 1)
   const onNext = () => show(index + 1)
   prevBtn?.addEventListener('click', onPrev)
@@ -592,6 +606,7 @@ function initClientsSlider(): Cleanup {
   const logoHandlers = logos.map((l, i) => { const h = () => show(i); l.addEventListener('click', h); return h })
   show(0, true)
   return () => {
+    clientsIo.disconnect()
     clearTimeout(timer)
     prevBtn?.removeEventListener('click', onPrev)
     nextBtn?.removeEventListener('click', onNext)
@@ -700,6 +715,7 @@ function initSectionVideos(): Cleanup {
       const visible = entries.some((e) => e.isIntersecting)
       videos.forEach((v) => {
         if (visible) {
+          if (v.preload === 'none') v.preload = 'auto'
           v.play().catch(() => {})
         } else {
           v.pause()

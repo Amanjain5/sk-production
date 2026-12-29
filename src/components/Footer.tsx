@@ -37,19 +37,15 @@ function Footer() {
                 <div className="u-video w-background-video w-background-video-atom">
                   <video
                     id="8d67de42-93f5-2a33-2617-549f261254cc-video"
-                    autoPlay=""
-                    loop=""
                     style={{
                       backgroundImage:
-                        "url(images/83134c2d-d7a9-442a-87da-e7ce411bb38b.jpg)",
+                        "url(/images/83134c2d-d7a9-442a-87da-e7ce411bb38b.jpg)",
                     }}
-                    muted=""
-                    playsInline=""
-                    poster="data-asset-9b2a6a94-57a3-4553-a16e-f39052fb88f5.png"
-                  >
-                    <source></source>
-                    <source></source>
-                  </video>
+                    muted
+                    playsInline
+                    preload="none"
+                    poster="/data-asset-9b2a6a94-57a3-4553-a16e-f39052fb88f5.png"
+                  />
 
                   <VideoImageLink imageId="68" />
                 </div>

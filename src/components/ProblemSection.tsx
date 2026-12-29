@@ -90,8 +90,8 @@ function ProblemSection() {
                                         playsInline
                                         loop
                                         muted
-                                        preload="metadata"
-                                        poster="images/17c85ccb-3729-493d-b184-0f70a15a8d1f.jpg"
+                                        preload="none"
+                                        poster="/images/17c85ccb-3729-493d-b184-0f70a15a8d1f.jpg"
                                         className="u-video u-object-position-98 problem_phone_video-3"
                                     >
                                     </video>
@@ -109,7 +109,7 @@ function ProblemSection() {
                                 videoSrc={REEL_VIDEO_LINKS[3]}
                                 reelLink={REEL_INSTAGRAM_LINKS[3]}
                                 reelName="After Fly"
-                                poster="images/d0066876-a832-4769-a9af-e88d8039cbe7.jpg"
+                                poster="/images/d0066876-a832-4769-a9af-e88d8039cbe7.jpg"
                                 videoClassName="u-video problem_phone_video-2"
                                 imageId="31"
                             />
@@ -173,10 +173,9 @@ function ProblemPhoneItem({
             <video
                 src={videoSrc}
                 playsInline
-                autoPlay
                 loop
                 muted
-                preload="metadata"
+                preload="none"
                 poster={poster}
                 className={videoClassName}
             >

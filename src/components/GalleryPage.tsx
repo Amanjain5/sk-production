@@ -436,7 +436,7 @@ function GalleryPage() {
         <div className="project_hero_contain u-container">
           <div className="project_hero_bg_wrap">
             <img
-              src="/gallery/optimized/Copper-lit%20underground%20crowd%20and%20DJ%20booth.png"
+              src="/gallery/optimized/copper-lit-crowd.webp"
               loading="eager"
               alt="Copper-lit underground crowd and DJ booth."
               className="u-cover"
