@@ -40,18 +40,40 @@ function Preloader({ onReveal }: { onReveal: () => void }) {
     const run = () => {
       if (finished) return
       const t = performance.now() - start
-      const v = t < 1600
-        ? 90 * easeInOut(t / 1600)
-        : 90 + 10 * easeInOut(Math.min(1, (t - 1600) / 400))
+      const v = t < 1300
+        ? 90 * easeInOut(t / 1300)
+        : 90 + 10 * easeInOut(Math.min(1, (t - 1300) / 300))
       applyValue(v)
-      if (t >= 2000) {
+      if (t >= 1600) {
         finished = true
-        document.documentElement.classList.remove('is-loading')
-        timers.push(window.setTimeout(() => {
+        const heroVideo = document.querySelector<HTMLVideoElement>('.hero-travel video')
+        const reveal = () => {
+          document.documentElement.classList.remove('is-loading')
           setFading(true)
           if (!revealed.current) { revealed.current = true; onReveal() }
-        }, 1000))
-        timers.push(window.setTimeout(() => setGone(true), 1500))
+          timers.push(window.setTimeout(() => setGone(true), 450))
+        }
+        const isVideoReady = !heroVideo || heroVideo.readyState >= 3
+        if (isVideoReady) {
+          heroVideo?.play().catch(() => {})
+          timers.push(window.setTimeout(reveal, 200))
+        } else {
+          let done = false
+          const finishWait = () => {
+            if (done) return
+            done = true
+            heroVideo.removeEventListener('canplay', finishWait)
+            heroVideo.removeEventListener('playing', finishWait)
+            heroVideo.removeEventListener('error', finishWait)
+            heroVideo.play().catch(() => {})
+            reveal()
+          }
+          heroVideo.addEventListener('canplay', finishWait, { once: true })
+          heroVideo.addEventListener('playing', finishWait, { once: true })
+          heroVideo.addEventListener('error', finishWait, { once: true })
+          // Safety cap so slow/offline visitors never stall on the preloader.
+          timers.push(window.setTimeout(finishWait, 3500))
+        }
         return
       }
       raf = requestAnimationFrame(run)

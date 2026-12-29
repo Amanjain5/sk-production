@@ -23,6 +23,24 @@ import MainButton from './MainButton.tsx'
                     </div>
                     <div className={"hero_contain u-container"}>
                         <div className={"hero_visual_target"}>
+                            <div className={"hero-travel"}>
+                                <video
+                                    src={"/assets/hero-showreel.mp4"}
+                                    muted
+                                    loop
+                                    autoPlay
+                                    playsInline
+                                    preload={"auto"}
+                                    aria-label={"SKYP showreel"}
+                                    ref={(el) => {
+                                        if (el) {
+                                            el.muted = true;
+                                            el.defaultMuted = true;
+                                            el.play().catch(() => {});
+                                        }
+                                    }}
+                                />
+                            </div>
                         </div>
                         <div className={"hero_layout"}>
                             <div className={"hero_content_wrap"}>

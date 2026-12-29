@@ -382,7 +382,7 @@ function initVideos(): Cleanup {
 }
 
 /* ---------- Hero background video that travels into the partner box ---------- */
-const HERO_VIDEO_SRC = '/assets/REEBOK%20SHOWREEL_1%20(1).mp4'
+const HERO_VIDEO_SRC = '/assets/hero-showreel.mp4'
 
 function initHeroVideo(): Cleanup {
   const hero = document.querySelector<HTMLElement>('.hero_visual_target')
@@ -391,20 +391,28 @@ function initHeroVideo(): Cleanup {
   const trigger = document.querySelector<HTMLElement>('.partner_wrap')
   if (!hero || !heroSection || !box || !trigger) return () => {}
 
-  // One video travels between the hero and partner section.
-  const el = document.createElement('div')
-  el.className = 'hero-travel'
-  const video = document.createElement('video')
-  Object.assign(video, { src: HERO_VIDEO_SRC, muted: true, loop: true, autoplay: true, playsInline: true })
-  video.setAttribute('muted', '')
-  video.setAttribute('playsinline', '')
-  video.preload = 'auto'
-  video.setAttribute('aria-label', 'SKYP showreel')
-  el.appendChild(video)
-  const showVideo = () => {
-    video.classList.add('is-playing')
+  // Adopt the video already mounted by HeroSection so download/decode starts immediately on render.
+  let el = hero.querySelector<HTMLElement>('.hero-travel') || box.querySelector<HTMLElement>('.hero-travel')
+  const createdEl = !el
+  if (!el) {
+    el = document.createElement('div')
+    el.className = 'hero-travel'
   }
-  video.addEventListener('playing', showVideo, { once: true })
+  let video = el.querySelector<HTMLVideoElement>('video')
+  if (!video) {
+    video = document.createElement('video')
+    Object.assign(video, { src: HERO_VIDEO_SRC, muted: true, loop: true, autoplay: true, playsInline: true })
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.preload = 'auto'
+    video.setAttribute('aria-label', 'SKYP showreel')
+    el.appendChild(video)
+  }
+  video.muted = true
+  video.loop = true
+  video.playsInline = true
+  video.preload = 'auto'
+  video.classList.add('is-playing')
 
   // Browsers allow muted autoplay; visitors can opt into the original soundtrack.
   const soundButton = document.createElement('button')
@@ -425,7 +433,7 @@ function initHeroVideo(): Cleanup {
   heroSection.appendChild(soundButton)
   const playBtn = box.querySelector<HTMLElement>('.partner_center_play_btn')
   if (playBtn) { playBtn.style.opacity = '0'; playBtn.style.zIndex = '3'; playBtn.style.transition = 'opacity 0.3s ease' }
-  hero.appendChild(el)
+  if (createdEl) hero.appendChild(el)
   video.play().catch(() => {})
 
   let inBox = false
@@ -487,7 +495,11 @@ function initHeroVideo(): Cleanup {
     heroVideoIo.disconnect()
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onScroll)
-    el.remove()
+    if (createdEl) el.remove()
+    else if (el.parentElement !== hero) {
+      el.classList.remove('is-in-box')
+      hero.appendChild(el)
+    }
     soundButton.remove()
   }
 }
